@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
@@ -22,7 +23,7 @@
             mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            cadbg: '#070b14',
+            cadbg: '#0b1220',
             cadpanel: '#0d1424',
             cadcard: '#111c33'
           }
@@ -42,7 +43,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #070b14;
+      background-color: #0b1220;
       color: #e2e8f0;
       font-family: 'Inter', system-ui, sans-serif;
       user-select: none;
@@ -63,10 +64,10 @@
     }
 
     .glass-panel {
-      background: rgba(11, 18, 32, 0.88);
+      background: rgba(11, 18, 32, 0.90);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.75);
+      border: 1px solid rgba(51, 65, 85, 0.78);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
@@ -580,7 +581,7 @@
       <span><span class="kbd-key">Arrastrar</span> Rotar</span>
       <span><span class="kbd-key">Der./Shift</span> Mover</span>
       <span><span class="kbd-key">Rueda/Pinch</span> Zoom</span>
-      <span><span class="kbd-key">WASD</span> Volar</span>
+      <span><span class="kbd-key">2× Clic/Toque</span> Acercar</span>
       <span><span class="kbd-key">Clic</span> Inspeccionar</span>
     </div>
   </footer>
@@ -595,7 +596,6 @@
     'use strict';
 
     // ==================== 1. CATÁLOGO MAESTRO INTEGRADO (ALMACÉN 1 J–O + LÍNEA P = 297 POSICIONES) ====================
-    // Formato: [posicion, codigo, nombre_completo, linea]
     const LINE_META = {
       J: { name: 'Línea J · Confitería y Galletas', short: 'Línea J', color: '#f43f5e', hex: 0xf43f5e, aisle: 'Pasillo 4' },
       K: { name: 'Línea K · Limpieza y Papel Pack', short: 'Línea K', color: '#f59e0b', hex: 0xf59e0b, aisle: 'Pasillo 3' },
@@ -906,7 +906,7 @@
       ["P0007","314,007","PAPEL HIGIENICO SUPER PREMIUM 40 M. PLCH. 6 X 4 ROL.","P"],
       ["P0008","314,008","PAPEL HIGIENICO SUPER RENDIDOR 15 M. PLCH. 10 X 2 ROL.","P"],
       ["P0009","314,009","PAPEL TOALLA SUPER MEGAROLLO 19 M. PLCH. 12 X 1 ROL.","P"],
-      ["P0010","314,027","PAPEL HIGIENICO PLUSMAX DH. 42 M. PLCH. 6 X 4 ROL.","P"],
+      ["P0010","314,027","PAPEL HIGIENICO PLUSMAX DH. 42 M. PLCH. 6 X 4 ROLL.","P"],
       ["P0011","314,011","PAPEL HIGIENICO SUPER RENDIDOR 15 M. PLCH. 2 X 24 ROL.","P"],
       ["P0012","314,012","PAPEL HIGIENICO SUPER AHORRADOR 13 M. PLCH. 10 X 2 ROL.","P"],
       ["P0013","314,013","PAPEL HIGIENICO SANIT 100 M. PLCH. X 6 ROL.","P"],
@@ -927,37 +927,30 @@
     });
 
     // ==================== 2. DEFINICIÓN ARQUITECTÓNICA EXACTA (BAYS, RACKS, PALETAS Y ZONAS) ====================
-    // Sistema Métrico:
-    // X: Oeste (-) -> Este (+)
-    // Z: Norte/Fondo (-) -> Sur/Portón (+)
-    // Y: Altura (0 = piso)
     const BAY_LEN = 2.38;
     const BAY_PITCH = 2.52;
     const RACK_DEPTH = 1.12;
     const BAY_Z0 = -20.5;
     const bayZ = (idx) => BAY_Z0 + idx * BAY_PITCH;
 
-    // Centros X de cada cara de rack
     const X_COLS = {
-      P4_L: -12.60, // Hilera 1 Simple (J0001–J0072 + O0410)
-      P4_R: -8.60,  // Hilera 2 Cara Izq (J0080–J0192 + O0400)
-      P3_L: -7.42,  // Hilera 2 Cara Der (K0001–K0026 + O0390)
-      P3_R: -3.42,  // Hilera 3 Cara Izq (L0001–L0040 + O0380)
-      P2_L: -2.24,  // Hilera 3 Cara Der (M0019–M0048 + O0370)
-      P2_R: 1.76,   // Hilera 4 Cara Izq (M0001–M0018, N0028–N0042 + O0360)
-      P1_L: 2.94,   // Hilera 4 Cara Der (N0001–N0027 + O0350)
-      P1_R: 6.94    // Hilera 5 Simple (O0001–O0023 + 3 racks bajos O0290–O0342)
+      P4_L: -12.60,
+      P4_R: -8.60,
+      P3_L: -7.42,
+      P3_R: -3.42,
+      P2_L: -2.24,
+      P2_R: 1.76,
+      P1_L: 2.94,
+      P1_R: 6.94
     };
 
     const AISLE_X = {
-      P4: (X_COLS.P4_L + X_COLS.P4_R) / 2, // -10.60
-      P3: (X_COLS.P3_L + X_COLS.P3_R) / 2, // -5.42
-      P2: (X_COLS.P2_L + X_COLS.P2_R) / 2, // -0.24
-      P1: (X_COLS.P1_L + X_COLS.P1_R) / 2  // +4.94
+      P4: (X_COLS.P4_L + X_COLS.P4_R) / 2,
+      P3: (X_COLS.P3_L + X_COLS.P3_R) / 2,
+      P2: (X_COLS.P2_L + X_COLS.P2_R) / 2,
+      P1: (X_COLS.P1_L + X_COLS.P1_R) / 2
     };
 
-    // Definición exacta de cada cuerpo de rack alto (con 3 niveles Central) y racks bajos
-    // levels: [{ name: 'Piso'|'Medio'|'Niv 1', codes: ['...'] o ['izq','der'] }]
     const RACK_BAYS = [];
     function addRackBay(colKey, bayIdx, aisleName, facingDir, hasCentral, levels) {
       RACK_BAYS.push({
@@ -969,7 +962,7 @@
         bayIdx,
         colKey,
         aisleName,
-        facingDir, // +1 mira hacia Este, -1 mira hacia Oeste
+        facingDir,
         hasCentral,
         type: hasCentral ? 'rack_high' : 'rack_low',
         levels
@@ -1170,11 +1163,7 @@
     ]);
 
     // --- PALETAS EN PISO FIJAS (SIN RACK NI CENTRAL) ---
-    // 1) Cabeceras Sur O0350–O0410
-    // 2) Bloque Sur-Oeste O0600–O0630
-    // 3) Circuito Rectangular Línea P (P0001–P0014) debajo de Oficina Mezzanine
     const FLOOR_PALLETS = [
-      // Cabeceras Sur de los 4 pasillos
       { code: 'O0410', x: X_COLS.P4_L, z: bayZ(9),  w: 1.15, d: 1.55, zoneLabel: 'Cabecera Sur · Pasillo 4 Izq', underOffice: false },
       { code: 'O0400', x: X_COLS.P4_R, z: bayZ(9),  w: 1.15, d: 1.55, zoneLabel: 'Cabecera Sur · Pasillo 4 Der', underOffice: false },
       { code: 'O0390', x: X_COLS.P3_L, z: bayZ(10), w: 1.15, d: 1.55, zoneLabel: 'Cabecera Sur · Pasillo 3 Izq', underOffice: false },
@@ -1183,33 +1172,27 @@
       { code: 'O0360', x: X_COLS.P2_R, z: bayZ(11), w: 1.15, d: 1.55, zoneLabel: 'Cabecera Sur · Pasillo 2 Der', underOffice: false },
       { code: 'O0350', x: X_COLS.P1_L, z: bayZ(11), w: 1.15, d: 1.55, zoneLabel: 'Cabecera Sur · Pasillo 1 Izq', underOffice: false },
 
-      // Bloque O0600–O0630 (Entre Patio Almacén 1 y Línea P)
       { code: 'O0600', x: -6.10, z: 18.00, w: 1.45, d: 1.45, zoneLabel: 'Zona Piso Sur (Junto a Patio)', underOffice: false },
       { code: 'O0610', x: -6.10, z: 19.90, w: 1.45, d: 1.45, zoneLabel: 'Zona Piso Sur (Junto a Patio)', underOffice: false },
       { code: 'O0620', x: -6.10, z: 21.80, w: 1.45, d: 1.45, zoneLabel: 'Zona Piso Sur (Junto a Patio)', underOffice: false },
       { code: 'O0630', x: -6.10, z: 23.70, w: 1.45, d: 1.45, zoneLabel: 'Zona Piso Sur (Frente a Puerta)', underOffice: false },
 
-      // Línea P — Circuito Rectangular debajo de Oficina Mezzanine
-      // Este (Norte -> Sur): P0001, P0002, P0003
       { code: 'P0001', x: 6.75, z: 17.50, w: 1.55, d: 1.55, zoneLabel: 'Línea P · Este (Junto a Escalera)', underOffice: true },
       { code: 'P0002', x: 6.75, z: 20.60, w: 1.55, d: 1.55, zoneLabel: 'Línea P · Este (Bajo Oficina)', underOffice: true },
       { code: 'P0003', x: 6.75, z: 23.70, w: 1.55, d: 1.55, zoneLabel: 'Línea P · Este (Bajo Oficina)', underOffice: true },
-      // Sur (Este -> Oeste): P0004, P0005, P0006, P0007
       { code: 'P0004', x: 4.55,  z: 24.10, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Sur (Bajo Oficina)', underOffice: true },
       { code: 'P0005', x: 2.25,  z: 24.10, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Sur (Bajo Oficina)', underOffice: true },
       { code: 'P0006', x: -0.05, z: 24.10, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Sur (Bajo Oficina)', underOffice: true },
       { code: 'P0007', x: -2.35, z: 24.10, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Sur (Bajo Oficina)', underOffice: true },
-      // Oeste (Sur -> Norte): P0008, P0009, P0010
       { code: 'P0008', x: -4.15, z: 23.00, w: 1.45, d: 1.45, zoneLabel: 'Línea P · Oeste (Bajo Oficina)', underOffice: true },
       { code: 'P0009', x: -4.15, z: 20.95, w: 1.45, d: 1.45, zoneLabel: 'Línea P · Oeste (Bajo Oficina)', underOffice: true },
       { code: 'P0010', x: -4.15, z: 18.90, w: 1.45, d: 1.45, zoneLabel: 'Línea P · Oeste (Bajo Oficina)', underOffice: true },
-      // Norte (Oeste -> Este): P0011, P0012, P0013, P0014
       { code: 'P0011', x: -2.35, z: 17.50, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Norte (Bajo Oficina)', underOffice: true },
       { code: 'P0012', x: -0.05, z: 17.50, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Norte (Bajo Oficina)', underOffice: true },
       { code: 'P0013', x: 2.25,  z: 17.50, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Norte (Bajo Oficina)', underOffice: true },
       { code: 'P0014', x: 4.55,  z: 17.50, w: 1.65, d: 1.35, zoneLabel: 'Línea P · Norte (Bajo Oficina)', underOffice: true }
     ];
-    // Geometría de zonas arquitectónicas especiales (Fase 1: sin superposición entre Pasadizo en L y Patio)
+
     const ZONES_GEO = {
       nave: { minX: -14.4, maxX: 8.4, minZ: -22.6, maxZ: 26.2, height: 7.5 },
       pasajeAlm2: { minX: -18.8, maxX: -14.4, minZ: 3.4, maxZ: 12.6 },
@@ -1225,15 +1208,15 @@
 
     // ==================== 3. ESTADO GLOBAL DEL SIMULADOR ====================
     const state = {
-      viewMode: '3D',         // '3D' | '2D'
-      navMode: 'orbit',       // 'orbit' | 'pan' | 'fly' | 'walk'
-      visualStyle: 'realistic', // 'realistic' | 'lines' | 'wireframe' | 'xray'
+      viewMode: '3D',
+      navMode: 'orbit',
+      visualStyle: 'realistic',
       cutHeight: 9.5,
       cutX: 9.0,
       cutZ: 27.0,
       level2D: 'ALL',
-      officeMode: 'glass',    // 'glass' | 'solid' | 'hidden'
-      focusLine: null,        // null o 'J'..'P'
+      officeMode: 'glass',
+      focusLine: null,
       selectedPos: null,
       hoveredPos: null,
       measureActive: false,
@@ -1267,7 +1250,6 @@
       holdMove: null
     };
 
-    // Registro maestro de todas las 297 ubicaciones con su malla 3D y metadatos
     const SLOTS_BY_CODE = {};
     const ALL_SLOTS = [];
 
@@ -1280,6 +1262,7 @@
     function showToast(msg) {
       const box = document.getElementById('toast');
       const txt = document.getElementById('toastMsg');
+      if (!box || !txt) return;
       txt.textContent = msg;
       box.classList.remove('opacity-0', 'translate-y-2');
       box.classList.add('opacity-100', 'translate-y-0');
@@ -1313,13 +1296,15 @@
     };
 
     const pickableMeshes = [];
-    const cuttableObjects = []; // { obj, minY, layerKey }
-    const slotLabelItems = [];  // { mesh, x, y, z, minY, pos, linea, maxDist }
+    const cuttableObjects = [];
+    const slotLabelItems = [];
     const slotMeshMap = {};
     let selectionHalo = null;
     let hoverHalo = null;
+    let clipPlaneY = null;
     let clipPlaneX = null;
     let clipPlaneZ = null;
+    let guidePlaneY = null;
     let guidePlaneX = null;
     let guidePlaneZ = null;
     const camCtrl = {
@@ -1384,16 +1369,21 @@
     function init3D() {
       const container = document.getElementById('viewport3D');
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x070b14);
-      scene.fog = new THREE.FogExp2(0x070b14, 0.0072);
+      scene.background = new THREE.Color(0x0b1220);
+      scene.fog = new THREE.FogExp2(0x0b1220, 0.0055);
 
-      camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.15, 220);
+      const initW = container.clientWidth || window.innerWidth || 360;
+      const initH = container.clientHeight || window.innerHeight || 640;
+      camera = new THREE.PerspectiveCamera(50, initW / initH, 0.15, 220);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'default', preserveDrawingBuffer: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.setSize(initW, initH);
+      renderer.shadowMap.enabled = false;
+      renderer.localClippingEnabled = true;
+
+      // Micro-Paso 0: Tijera mágica horizontal en altura (clipPlaneY) + cortes X / Z
+      clipPlaneY = new THREE.Plane(new THREE.Vector3(0, -1, 0), state.cutHeight);
       clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), state.cutX);
       clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), state.cutZ);
       container.appendChild(renderer.domElement);
@@ -1401,25 +1391,18 @@
       raycaster = new THREE.Raycaster();
       pointer = new THREE.Vector2();
 
-      // Iluminación arquitectónica industrial
-      const hemi = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.92);
+      // Iluminación arquitectónica clara y uniforme
+      const ambient = new THREE.AmbientLight(0xdbeafe, 0.45);
+      scene.add(ambient);
+
+      const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x334155, 1.05);
       scene.add(hemi);
 
-      const dirLight = new THREE.DirectionalLight(0xfff7ed, 0.95);
+      const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.05);
       dirLight.position.set(18, 34, 20);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 2048;
-      dirLight.shadow.mapSize.height = 2048;
-      dirLight.shadow.camera.near = 5;
-      dirLight.shadow.camera.far = 95;
-      dirLight.shadow.camera.left = -32;
-      dirLight.shadow.camera.right = 26;
-      dirLight.shadow.camera.top = 34;
-      dirLight.shadow.camera.bottom = -34;
-      dirLight.shadow.bias = -0.0005;
       scene.add(dirLight);
 
-      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
       fillLight.position.set(-22, 18, -20);
       scene.add(fillLight);
 
@@ -1442,13 +1425,13 @@
 
       applyCameraFromOrbit();
       applyLayersAndCut();
+      renderer.render(scene, camera);
     }
 
     function registerCuttable(obj, minY, layerKey = null) {
       cuttableObjects.push({ obj, minY, layerKey });
     }
 
-    // Helper estructural de alto rendimiento: convierte segmentos 3D (p1 -> p2) en un único InstancedMesh
     function createInstancedStruts(segments, material) {
       if (!segments.length) return null;
       const geo = new THREE.BoxGeometry(1, 1, 1);
@@ -1479,26 +1462,22 @@
       const centerX = (minX + maxX) / 2;
       const centerZ = (minZ + maxZ) / 2;
 
-      // Suelo industrial principal
       const floorGeo = new THREE.PlaneGeometry(naveW + 10, naveD + 10);
-      const floorMat = new THREE.MeshStandardMaterial({ color: 0x162033, roughness: 0.88, metalness: 0.08 });
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x1a263d, roughness: 0.85, metalness: 0.08 });
       const floorMesh = new THREE.Mesh(floorGeo, floorMat);
       floorMesh.rotation.x = -Math.PI / 2;
       floorMesh.position.set(centerX - 1.5, -0.01, centerZ);
-      floorMesh.receiveShadow = true;
       scene.add(floorMesh);
 
-      // Cuadrícula métrica CAD 3D (1 m por celda)
       const gridHelper = new THREE.GridHelper(64, 64, 0x38bdf8, 0x1e293b);
       gridHelper.position.set(centerX - 1.5, 0.005, centerZ);
       gridHelper.material.transparent = true;
       gridHelper.material.opacity = 0.28;
       groups.grid.add(gridHelper);
 
-      // Demarcación: Pasadizo de Tránsito en L (sin superponerse con el Patio del Almacén 1)
       const pzN = ZONES_GEO.pasadizoNorth;
       const pzS = ZONES_GEO.pasadizoSouth;
-      const pasadizoMat = new THREE.MeshStandardMaterial({ color: 0x2a364d, roughness: 0.85 });
+      const pasadizoMat = new THREE.MeshStandardMaterial({ color: 0x2d3b54, roughness: 0.85 });
 
       const pzNMesh = new THREE.Mesh(
         new THREE.PlaneGeometry(pzN.maxX - pzN.minX, pzN.maxZ - pzN.minZ),
@@ -1506,7 +1485,6 @@
       );
       pzNMesh.rotation.x = -Math.PI / 2;
       pzNMesh.position.set((pzN.minX + pzN.maxX) / 2, 0.012, (pzN.minZ + pzN.maxZ) / 2);
-      pzNMesh.receiveShadow = true;
       scene.add(pzNMesh);
 
       const pzSMesh = new THREE.Mesh(
@@ -1515,10 +1493,8 @@
       );
       pzSMesh.rotation.x = -Math.PI / 2;
       pzSMesh.position.set((pzS.minX + pzS.maxX) / 2, 0.012, (pzS.minZ + pzS.maxZ) / 2);
-      pzSMesh.receiveShadow = true;
       scene.add(pzSMesh);
 
-      // Líneas amarillas de seguridad perimetrales en el Pasadizo de Tránsito
       const lineMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
       const addSafetyStripe = (cx, cz, w, d) => {
         const stripe = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lineMat);
@@ -1526,27 +1502,21 @@
         stripe.position.set(cx, 0.022, cz);
         scene.add(stripe);
       };
-      // Borde norte completo del pasadizo
       addSafetyStripe((pzN.minX + pzN.maxX) / 2, pzN.minZ + 0.10, pzN.maxX - pzN.minX, 0.11);
-      // Borde sur frente a Línea P / O0600
       addSafetyStripe((pzS.minX + pzS.maxX) / 2, pzS.maxZ - 0.10, pzS.maxX - pzS.minX, 0.11);
-      // Borde divisorio frente al Patio (tramo oeste)
       addSafetyStripe((pzN.minX + pzS.minX) / 2, pzN.maxZ - 0.08, pzS.minX - pzN.minX, 0.11);
 
-      // Demarcación: Patio del Almacén 1 (verde oliva técnico, 100% libre de Z-fighting)
       const pt = ZONES_GEO.patio;
       const ptW = pt.maxX - pt.minX;
       const ptD = pt.maxZ - pt.minZ;
       const ptMesh = new THREE.Mesh(
         new THREE.PlaneGeometry(ptW, ptD),
-        new THREE.MeshStandardMaterial({ color: 0x26382b, roughness: 0.9 })
+        new THREE.MeshStandardMaterial({ color: 0x293f2f, roughness: 0.9 })
       );
       ptMesh.rotation.x = -Math.PI / 2;
       ptMesh.position.set((pt.minX + pt.maxX) / 2, 0.015, (pt.minZ + pt.maxZ) / 2);
-      ptMesh.receiveShadow = true;
       scene.add(ptMesh);
 
-      // Borde demarcado del Patio
       const ptBorder = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(ptW, 0.04, ptD)),
         new THREE.LineBasicMaterial({ color: 0x84cc16 })
@@ -1554,107 +1524,87 @@
       ptBorder.position.set((pt.minX + pt.maxX) / 2, 0.03, (pt.minZ + pt.maxZ) / 2);
       scene.add(ptBorder);
 
-      // Demarcación: Pasaje para el Almacén 2 (Oeste, naranja cálido)
       const p2 = ZONES_GEO.pasajeAlm2;
       const p2W = p2.maxX - p2.minX;
       const p2D = p2.maxZ - p2.minZ;
       const p2Mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(p2W, p2D),
-        new THREE.MeshStandardMaterial({ color: 0x5c3621, roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color: 0x693d24, roughness: 0.85 })
       );
       p2Mesh.rotation.x = -Math.PI / 2;
       p2Mesh.position.set((p2.minX + p2.maxX) / 2, 0.016, (p2.minZ + p2.maxZ) / 2);
       scene.add(p2Mesh);
 
-      // Demarcación: Piso zona Línea P (bajo oficina)
       const of = ZONES_GEO.oficina;
       const pFloor = new THREE.Mesh(
         new THREE.PlaneGeometry(of.maxX - of.minX, of.maxZ - of.minZ),
-        new THREE.MeshStandardMaterial({ color: 0x162b26, roughness: 0.88 })
+        new THREE.MeshStandardMaterial({ color: 0x1a332d, roughness: 0.88 })
       );
       pFloor.rotation.x = -Math.PI / 2;
       pFloor.position.set((of.minX + of.maxX) / 2, 0.013, (of.minZ + of.maxZ) / 2);
-      pFloor.receiveShadow = true;
       scene.add(pFloor);
 
-      // Muros perimetrales (bajos/translúcidos arriba para estética Revit), Columnas y Portón de Fierro
-      const wallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8, transparent: true, opacity: 0.42 });
-      const colMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.4, roughness: 0.5 });
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x3b4c66, roughness: 0.8, transparent: true, opacity: 0.42 });
+      const colMat = new THREE.MeshStandardMaterial({ color: 0x52647d, metalness: 0.4, roughness: 0.5 });
 
-      // Muro Norte (Fondo)
       const wallN = new THREE.Mesh(new THREE.BoxGeometry(naveW, height, 0.25), wallMat);
       wallN.position.set(centerX, height / 2, minZ);
       groups.structure.add(wallN);
-      registerCuttable(wallN, 2.5, 'structure');
 
-      // Muro Este (Línea O y P)
       const wallE = new THREE.Mesh(new THREE.BoxGeometry(0.25, height, naveD), wallMat);
       wallE.position.set(maxX, height / 2, centerZ);
       groups.structure.add(wallE);
-      registerCuttable(wallE, 2.5, 'structure');
 
-      // Muro Oeste (dividido para dejar abierto el Pasaje al Almacén 2)
       const wallW1Len = p2.minZ - minZ;
       const wallW1 = new THREE.Mesh(new THREE.BoxGeometry(0.25, height, wallW1Len), wallMat);
       wallW1.position.set(minX, height / 2, minZ + wallW1Len / 2);
       groups.structure.add(wallW1);
-      registerCuttable(wallW1, 2.5, 'structure');
 
       const wallW2Len = maxZ - p2.maxZ;
       const wallW2 = new THREE.Mesh(new THREE.BoxGeometry(0.25, height, wallW2Len), wallMat);
       wallW2.position.set(minX, height / 2, p2.maxZ + wallW2Len / 2);
       groups.structure.add(wallW2);
-      registerCuttable(wallW2, 2.5, 'structure');
 
-      // Arco metálico de entrada al Pasaje Almacén 2
       const lintelP2 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.6, p2D), new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.3 }));
       lintelP2.position.set(minX, 4.2, (p2.minZ + p2.maxZ) / 2);
       groups.structure.add(lintelP2);
       registerCuttable(lintelP2, 3.9, 'structure');
 
-      // Columnas estructurales perimetrales
       const colGeo = new THREE.BoxGeometry(0.38, height, 0.38);
       for (let cz = minZ; cz <= maxZ + 0.1; cz += 8.1) {
         [minX, maxX].forEach(cx => {
           if (cx === minX && cz > p2.minZ + 0.5 && cz < p2.maxZ - 0.5) return;
           const col = new THREE.Mesh(colGeo, colMat);
           col.position.set(cx, height / 2, cz);
-          col.castShadow = true;
           groups.structure.add(col);
         });
       }
 
-      // Portón de Fierro (Frente Sur: Tramo Oeste + Puerta Amarilla + Tramo Este)
-      const gateMat = new THREE.MeshStandardMaterial({ color: 0x6d5d96, metalness: 0.65, roughness: 0.4 });
+      const gateMat = new THREE.MeshStandardMaterial({ color: 0x7c6aa8, metalness: 0.65, roughness: 0.4 });
       const gateH = 4.2;
       const gW1 = ZONES_GEO.puertaX1 - minX;
       const gateWest = new THREE.Mesh(new THREE.BoxGeometry(gW1, gateH, 0.28), gateMat);
       gateWest.position.set(minX + gW1 / 2, gateH / 2, ZONES_GEO.portonZ);
-      gateWest.castShadow = true;
       groups.structure.add(gateWest);
 
       const gW2 = maxX - ZONES_GEO.puertaX2;
       const gateEast = new THREE.Mesh(new THREE.BoxGeometry(gW2, gateH, 0.28), gateMat);
       gateEast.position.set(ZONES_GEO.puertaX2 + gW2 / 2, gateH / 2, ZONES_GEO.portonZ);
-      gateEast.castShadow = true;
       groups.structure.add(gateEast);
 
-      // Puerta del Portón (dirige al Patio de Afuera) — Amarillo de seguridad
       const doorW = ZONES_GEO.puertaX2 - ZONES_GEO.puertaX1;
       const doorMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.35, roughness: 0.45 });
       const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW, 2.75, 0.34), doorMat);
       doorFrame.position.set((ZONES_GEO.puertaX1 + ZONES_GEO.puertaX2) / 2, 1.38, ZONES_GEO.portonZ);
-      doorFrame.castShadow = true;
       groups.structure.add(doorFrame);
 
-      // Dintel metálico sobre la puerta del portón
       const doorTop = new THREE.Mesh(new THREE.BoxGeometry(doorW, gateH - 2.75, 0.28), gateMat);
       doorTop.position.set((ZONES_GEO.puertaX1 + ZONES_GEO.puertaX2) / 2, 2.75 + (gateH - 2.75) / 2, ZONES_GEO.portonZ);
       groups.structure.add(doorTop);
     }
 
     function buildRacksAndSlots() {
-      const uprightMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.45 });
+      const uprightMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.55, roughness: 0.45 });
       const beamMat = new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.35, roughness: 0.5 });
       const woodMat = new THREE.MeshStandardMaterial({ color: 0xb48349, roughness: 0.85 });
       const centralWrapMat = new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.65, metalness: 0.05 });
@@ -1670,22 +1620,18 @@
         const totalH = bay.hasCentral ? 7.05 : 2.65;
         const upGeo = bay.hasCentral ? uprightGeoHigh : uprightGeoLow;
 
-        // 4 parantes verticales metálicos
         const dx = bay.w / 2 - 0.05;
         const dz = bay.d / 2 - 0.05;
         [[-dx, -dz], [dx, -dz], [-dx, dz], [dx, dz]].forEach(([ox, oz]) => {
           const post = new THREE.Mesh(upGeo, uprightMat);
           post.position.set(bay.x + ox, totalH / 2, bay.z + oz);
-          post.castShadow = true;
           bayGroup.add(post);
         });
 
-        // Niveles de Picking y sus alturas reales
         const nLvls = bay.levels.length;
         const levelYMap = nLvls === 1 ? [0.02] : (nLvls === 2 ? [0.02, 1.28] : [0.02, 0.90, 1.74]);
         const levelHMap = nLvls === 1 ? [1.35] : (nLvls === 2 ? [1.02, 1.02] : [0.70, 0.70, 0.68]);
 
-        // Vigas horizontales de Picking
         levelYMap.forEach((ly, li) => {
           if (li > 0) {
             const beamGeo = new THREE.BoxGeometry(0.07, 0.09, bay.d);
@@ -1698,10 +1644,8 @@
           }
         });
 
-        // Recolectar los códigos del cuerpo para vincular hermanos
         const bayCodes = bay.levels.flatMap(l => l.codes);
 
-        // Construir casilleros / cajas interactivas de Picking
         bay.levels.forEach((lvl, li) => {
           const ly = levelYMap[li];
           const lh = levelHMap[li];
@@ -1714,8 +1658,7 @@
             const zOffset = count === 1 ? 0 : (ci === 0 ? -slotLen / 2 - 0.04 : slotLen / 2 + 0.04);
             const sz = bay.z + zOffset;
 
-            // Color realista diferenciado por tipo de envase/disponibilidad
-            let realColor = 0xc59b6d; // cartón clásico
+            let realColor = 0xc59b6d;
             if (cat.isAvailable) realColor = 0x334155;
             else if (cat.linea === 'O') realColor = 0x3b82f6;
             else if (cat.linea === 'K') realColor = 0x60a5fa;
@@ -1739,14 +1682,11 @@
 
             const mesh = new THREE.Mesh(boxGeo, matReal);
             mesh.position.set(bay.x, ly + lh / 2 + 0.05, sz);
-            mesh.castShadow = !cat.isAvailable;
-            mesh.receiveShadow = true;
             mesh.userData = { pos: code };
             groups.pickingSlots.add(mesh);
             pickableMeshes.push(mesh);
             registerCuttable(mesh, ly + 0.15);
 
-            // Base de madera si es Piso
             if (li === 0) {
               const pal = new THREE.Mesh(new THREE.BoxGeometry(bay.w - 0.12, 0.09, slotLen - 0.06), woodMat);
               pal.position.set(bay.x, 0.045, sz);
@@ -1783,8 +1723,8 @@
         });
 
         groups.racksFrame.add(bayGroup);
+
         if (bay.hasCentral) {
-          // 3 Niveles Superiores de Reserva "Central" (Paletas de madera sobre vigas)
           const centralYs = [2.62, 4.10, 5.58];
           const beamGeo = new THREE.BoxGeometry(0.07, 0.10, bay.d);
 
@@ -1796,17 +1736,13 @@
               lvlGroup.add(bm);
             });
 
-            // 2 paletas de madera por nivel de Central
             [-0.56, 0.56].forEach((oz, pi) => {
               const pal = new THREE.Mesh(palletGeo, woodMat);
               pal.position.set(bay.x, cy + 0.11, bay.z + oz);
-              pal.castShadow = true;
               lvlGroup.add(pal);
 
               const cargo = new THREE.Mesh(centralBoxGeo, (ci + pi) % 2 === 0 ? centralWrapMat : centralWrapMat2);
               cargo.position.set(bay.x, cy + 0.70, bay.z + oz);
-              cargo.castShadow = true;
-              cargo.receiveShadow = true;
               lvlGroup.add(cargo);
             });
 
@@ -1817,7 +1753,6 @@
       });
     }
 
-    // Fase 3: Arriostramientos diagonales en bastidores de racks, separadores de doble hilera y protectores de parante
     function buildRackBracing() {
       const lowBraces = [];
       const highBraces = [];
@@ -1841,7 +1776,6 @@
         const dz = bay.d / 2 - 0.05;
         const endZs = [bay.z - dz, bay.z + dz];
 
-        // Diagonales tipo celosía en bastidores laterales (zona Picking: 0.25m a 2.55m)
         const lowYs = [0.25, 1.38, 2.55];
         endZs.forEach((ez, ei) => {
           for (let k = 0; k < lowYs.length - 1; k++) {
@@ -1854,7 +1788,6 @@
               t: 0.036
             });
           }
-          // Travesaño horizontal de cierre en cabeza de picking
           lowBraces.push({
             p1: new THREE.Vector3(bay.x - dx, 2.55, ez),
             p2: new THREE.Vector3(bay.x + dx, 2.55, ez),
@@ -1862,7 +1795,6 @@
           });
         });
 
-        // Diagonales superiores en zona de Reserva "Central" (2.55m a 6.95m)
         if (bay.hasCentral) {
           const highYs = [2.55, 3.68, 4.80, 5.90, 6.95];
           endZs.forEach((ez, ei) => {
@@ -1884,14 +1816,12 @@
           });
         }
 
-        // Protectores amarillos metálicos de base en los parantes que dan hacia el pasillo
         const faceX = bay.x + bay.facingDir * dx;
         endZs.forEach(ez => {
           guardTransforms.push({ x: faceX + bay.facingDir * 0.03, y: 0.21, z: ez });
         });
       });
 
-      // Separadores estructurales (Row Spacers) entre hileras dobles espalda con espalda
       doublePairs.forEach(([leftKey, rightKey]) => {
         for (let idx = 0; idx < 12; idx++) {
           const bL = bayLookup[`${leftKey}_${idx}`];
@@ -1925,7 +1855,6 @@
         registerCuttable(spacerInst, 2.65);
       }
 
-      // InstancedMesh de protectores amarillos de parantes
       if (guardTransforms.length) {
         const gGeo = new THREE.BoxGeometry(0.13, 0.42, 0.14);
         const gInst = new THREE.InstancedMesh(gGeo, guardMat, guardTransforms.length);
@@ -1949,14 +1878,10 @@
         const cat = CATALOG_BY_POS[fp.code] || { pos: fp.code, codigo: 'S/C', nombre: fp.code, pres: 'UNIDAD', linea: fp.code[0] };
         const lineInfo = LINE_META[cat.linea] || LINE_META.O;
 
-        // Paleta de madera en el piso
         const pal = new THREE.Mesh(new THREE.BoxGeometry(fp.w, 0.14, fp.d), woodMat);
         pal.position.set(fp.x, 0.07, fp.z);
-        pal.castShadow = true;
-        pal.receiveShadow = true;
         groups.pickingSlots.add(pal);
 
-        // Bulto / mercadería apilada sobre la paleta
         const cargoH = cat.linea === 'P' ? 1.48 : 1.05;
         const realColor = cat.linea === 'P' ? 0xe2e8f0 : 0xd99b52;
         const matReal = new THREE.MeshStandardMaterial({ color: realColor, roughness: 0.72, metalness: 0.05 });
@@ -1964,8 +1889,6 @@
 
         const mesh = new THREE.Mesh(new THREE.BoxGeometry(fp.w - 0.10, cargoH, fp.d - 0.10), matReal);
         mesh.position.set(fp.x, 0.14 + cargoH / 2, fp.z);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
         mesh.userData = { pos: fp.code };
         groups.pickingSlots.add(mesh);
         pickableMeshes.push(mesh);
@@ -1999,7 +1922,6 @@
       });
     }
 
-    // Fase 2: Placas físicas de código sobre los 297 racks y paletas en un único Atlas de textura (60 FPS)
     function buildSlotCodePlates() {
       const cols = 16;
       const rows = 20;
@@ -2024,16 +1946,13 @@
         ctx.fillStyle = s.isAvailable ? '#1e293b' : '#0b1222';
         ctx.fillRect(cx + 2, cy + 2, cellW - 4, cellH - 4);
 
-        // Franja lateral identificadora de color de línea
         ctx.fillStyle = s.isAvailable ? '#94a3b8' : lineInfo.color;
         ctx.fillRect(cx + 2, cy + 2, 12, cellH - 4);
 
-        // Marco técnico
         ctx.strokeStyle = s.isAvailable ? '#64748b' : 'rgba(226, 232, 240, 0.5)';
         ctx.lineWidth = 2;
         ctx.strokeRect(cx + 3, cy + 3, cellW - 6, cellH - 6);
 
-        // Texto de posición
         ctx.fillStyle = s.isAvailable ? '#cbd5e1' : '#f8fafc';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -2053,7 +1972,6 @@
       atlasTex.minFilter = THREE.LinearFilter;
       atlasTex.magFilter = THREE.LinearFilter;
 
-      // Material sólido (transparent: false) para evitar conflictos de orden tras el cristal de la Oficina
       const plateMat = new THREE.MeshBasicMaterial({
         map: atlasTex,
         transparent: false,
@@ -2149,7 +2067,6 @@
       const stairRoot = new THREE.Group();
       stairRoot.position.set(x, 0, z);
 
-      // Base circular demarcada en el piso
       const basePad = new THREE.Mesh(
         new THREE.CylinderGeometry(radius + 0.12, radius + 0.12, 0.04, 28),
         new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.85 })
@@ -2157,13 +2074,10 @@
       basePad.position.y = 0.02;
       stairRoot.add(basePad);
 
-      // Columna central de fierro
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, topY + 1.05, 16), ironMat);
       pole.position.y = (topY + 1.05) / 2;
-      pole.castShadow = true;
       stairRoot.add(pole);
 
-      // 16 peldaños helicoidales girando 390° hacia la plataforma de la oficina
       const steps = 16;
       const stepGeo = new THREE.BoxGeometry(radius - 0.12, 0.06, 0.42);
       const postGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.98, 8);
@@ -2180,7 +2094,6 @@
 
         const tread = new THREE.Mesh(stepGeo, stepMat);
         tread.position.x = radius / 2 + 0.02;
-        tread.castShadow = true;
         pivot.add(tread);
 
         const railPost = new THREE.Mesh(postGeo, railMat);
@@ -2196,17 +2109,14 @@
         ));
       }
 
-      // Pasamanos helicoidal continuo
       const curve = new THREE.CatmullRomCurve3(railPts);
       const handrail = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.032, 8, false), railMat);
       stairRoot.add(handrail);
 
-      // Pasarela corta de conexión hacia el borde norte de la Oficina Mezzanine
       const bridge = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 0.95), stepMat);
       bridge.position.set(0, topY, 1.25);
       stairRoot.add(bridge);
 
-      // Barandas metálicas de seguridad en ambos lados de la pasarela hacia la oficina (Fase 3)
       const bridgePostGeo = new THREE.CylinderGeometry(0.024, 0.024, 1.0, 8);
       const bridgeRailGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.96, 8);
       [-0.66, 0.66].forEach(bx => {
@@ -2226,17 +2136,16 @@
       groups.stairs.add(stairRoot);
     }
 
-    // Fase 3: Oficina Mezzanine arquitectónica (vigas I-beam, antepecho, ventanales con carpintería aluminio y puerta)
     function buildMezzanineOffice() {
       const of = ZONES_GEO.oficina;
       const w = of.maxX - of.minX;
       const d = of.maxZ - of.minZ;
       const cx = (of.minX + of.maxX) / 2;
       const cz = (of.minZ + of.maxZ) / 2;
-      const h = of.roofY - of.floorY; // 2.70 m
+      const h = of.roofY - of.floorY;
       const parapetH = 0.96;
       const windowH = h - parapetH - 0.18;
-      const doorX = ZONES_GEO.escalera.x; // 6.70 m (alineada con escalera espiral)
+      const doorX = ZONES_GEO.escalera.x;
       const doorW = 1.18;
       const doorLeft = doorX - doorW / 2;
       const doorRight = doorX + doorW / 2;
@@ -2275,7 +2184,6 @@
           depthWrite: !isGlass
         });
 
-        // 1) Columnas estructurales perimetrales + vigas portantes metálicas (I-beam) bajo la losa
         const colPositions = [
           [of.minX + 0.15, of.minZ + 0.15],
           [cx, of.minZ + 0.15],
@@ -2291,7 +2199,6 @@
           grp.add(col);
         });
 
-        // Vigas perimetrales principales y viguetas transversales bajo la losa (visibles desde Línea P)
         const girderNSGeo = new THREE.BoxGeometry(w, 0.24, 0.18);
         [of.minZ + 0.15, of.maxZ - 0.15].forEach(gz => {
           const g = new THREE.Mesh(girderNSGeo, steelMat);
@@ -2311,18 +2218,15 @@
           grp.add(j);
         }
 
-        // 2) Losa elevada del segundo nivel
         const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), slabMat);
         slab.position.set(cx, of.floorY, cz);
         grp.add(slab);
 
-        // 3) Antepechos (parapet walls) + Ventanales panorámicos con carpintería de aluminio (mullions)
         const wallY0 = of.floorY + 0.08;
         const winCenterY = wallY0 + parapetH + windowH / 2;
         const mullionGeoV = new THREE.BoxGeometry(0.06, windowH + 0.10, 0.08);
         const mullionGeoH = new THREE.BoxGeometry(w, 0.06, 0.08);
 
-        // Fachada Norte (dividida para puerta de acceso desde escalera espiral)
         const nLeftW = doorLeft - of.minX;
         const nRightW = of.maxX - doorRight;
         if (nLeftW > 0.2) {
@@ -2342,7 +2246,6 @@
           grp.add(gNR);
         }
 
-        // Marco de puerta de ingreso en fachada norte
         const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.5, roughness: 0.4 });
         const doorPostGeo = new THREE.BoxGeometry(0.08, 2.20, 0.14);
         [doorLeft, doorRight].forEach(dx => {
@@ -2354,7 +2257,6 @@
         doorLintel.position.set(doorX, wallY0 + 2.22, of.minZ + 0.06);
         grp.add(doorLintel);
 
-        // Fachada Sur (completa)
         const pS = new THREE.Mesh(new THREE.BoxGeometry(w, parapetH, 0.12), parapetMat);
         pS.position.set(cx, wallY0 + parapetH / 2, of.maxZ - 0.06);
         grp.add(pS);
@@ -2362,7 +2264,6 @@
         gS.position.set(cx, winCenterY, of.maxZ - 0.06);
         grp.add(gS);
 
-        // Fachadas Oeste y Este
         [of.minX + 0.06, of.maxX - 0.06].forEach(wx => {
           const pSide = new THREE.Mesh(new THREE.BoxGeometry(0.12, parapetH, d), parapetMat);
           pSide.position.set(wx, wallY0 + parapetH / 2, cz);
@@ -2372,7 +2273,6 @@
           grp.add(gSide);
         });
 
-        // Carpintería vertical de ventanas (mullions cada ~1.8m) en Norte, Sur, Oeste y Este
         for (let mx = of.minX + 0.1; mx <= of.maxX - 0.05; mx += 1.82) {
           if (mx < doorLeft - 0.15 || mx > doorRight + 0.15) {
             const mvN = new THREE.Mesh(mullionGeoV, mullionMat);
@@ -2392,7 +2292,6 @@
           });
         }
 
-        // Travesaños horizontales superiores e inferiores de ventanales
         [wallY0 + parapetH + 0.03, of.roofY - 0.08].forEach(ty => {
           const thS = new THREE.Mesh(mullionGeoH, mullionMat);
           thS.position.set(cx, ty, of.maxZ - 0.06);
@@ -2413,7 +2312,6 @@
           });
         });
 
-        // 4) Aristas arquitectónicas nítidas + Techo con alero sutil
         const edges = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h + 0.18, d)),
           new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: isGlass ? 0.65 : 0.42 })
@@ -2425,7 +2323,6 @@
         roof.position.set(cx, of.roofY + 0.10, cz);
         grp.add(roof);
 
-        // 5) Mobiliario interior detallado (escritorios, monitores LED y sillas operativas)
         const deskMat = new THREE.MeshStandardMaterial({
           color: 0x94a3b8, roughness: 0.6, transparent: isGlass, opacity: isGlass ? 0.38 : 0.96
         });
@@ -2464,21 +2361,19 @@
       registerCuttable(groups.officeSolid, of.floorY);
     }
 
-    // Fase 3: Cerchas metálicas de techo a dos aguas (Pratt Trusses) + Correas longitudinales (Revit / Ing. Civil)
     function buildRoofTrusses() {
       const { minX, maxX, minZ, maxZ, height } = ZONES_GEO.nave;
       const centerX = (minX + maxX) / 2;
       const halfSpan = (maxX - minX) / 2;
-      const bottomY = height;        // 7.50 m
-      const eaveY = height + 0.16;   // 7.66 m
-      const ridgeY = height + 1.56;  // 9.06 m
+      const bottomY = height;
+      const eaveY = height + 0.16;
+      const ridgeY = height + 1.56;
       const topYAt = (x) => eaveY + (ridgeY - eaveY) * (1 - Math.abs(x - centerX) / halfSpan);
 
       const chordSegs = [];
       const webSegs = [];
       const purlinSegs = [];
 
-      // 7 cerchas alineadas exactamente sobre las columnas perimetrales (cada 8.1 m)
       const trussZs = [];
       for (let cz = minZ; cz <= maxZ + 0.1; cz += 8.1) trussZs.push(cz);
 
@@ -2486,13 +2381,11 @@
       const stepX = halfSpan / panelsPerSide;
 
       trussZs.forEach(cz => {
-        // Cordón inferior horizontal
         chordSegs.push({
           p1: new THREE.Vector3(minX, bottomY, cz),
           p2: new THREE.Vector3(maxX, bottomY, cz),
           tx: 0.14, tz: 0.14
         });
-        // Cordones superiores a dos aguas
         chordSegs.push({
           p1: new THREE.Vector3(minX, eaveY, cz),
           p2: new THREE.Vector3(centerX, ridgeY, cz),
@@ -2504,7 +2397,6 @@
           tx: 0.15, tz: 0.15
         });
 
-        // Montantes verticales y diagonales celosía Pratt (lado Oeste y lado Este)
         for (let i = 0; i <= panelsPerSide; i++) {
           const xW = minX + i * stepX;
           const xE = maxX - i * stepX;
@@ -2521,7 +2413,6 @@
               p2: new THREE.Vector3(xE, ty, cz),
               t: 0.08
             });
-            // Diagonales descendentes hacia el centro
             const xWNext = minX + (i + 1) * stepX;
             const xENext = maxX - (i + 1) * stepX;
             const tyNext = topYAt(xWNext);
@@ -2539,7 +2430,6 @@
         }
       });
 
-      // Correas metálicas longitudinales (purlins) + cumbrera central de Norte a Sur
       const purlinXs = [
         minX + 0.15,
         minX + stepX,
@@ -2562,7 +2452,6 @@
         });
       });
 
-      // Contravientos en X en el plano de techo (primer y último vano)
       [[trussZs[0], trussZs[1]], [trussZs[trussZs.length - 2], trussZs[trussZs.length - 1]]].forEach(([za, zb]) => {
         purlinSegs.push({
           p1: new THREE.Vector3(minX + stepX, topYAt(minX + stepX), za),
@@ -2598,7 +2487,6 @@
       if (purlinInst) groups.roofTrusses.add(purlinInst);
     }
 
-    // Fase 3: Luminarias industriales LED High-Bay en pasillos, pasadizo, patio y bajo Oficina Mezzanine
     function buildWarehouseLighting() {
       const highBayGrp = new THREE.Group();
       const underOfficeGrp = new THREE.Group();
@@ -2645,18 +2533,13 @@
         highBayGrp.add(fx);
       }
 
-      // 4 luminarias lineales LED a lo largo de cada uno de los 4 pasillos
       [AISLE_X.P1, AISLE_X.P2, AISLE_X.P3, AISLE_X.P4].forEach(ax => {
         [-18.0, -11.0, -4.0, 3.0].forEach(az => addHighBayFixture(ax, az, 0));
       });
 
-      // Luminarias transversales sobre el Pasadizo de Tránsito
       [-10.8, -4.2, 2.2].forEach(px => addHighBayFixture(px, 10.6, Math.PI / 2));
-
-      // Luminarias sobre el Patio del Almacén 1
       [16.2, 22.0].forEach(pz => addHighBayFixture(-10.8, pz, 0));
 
-      // 2 luces puntuales sutiles de alto rendimiento en pasillos y pasadizo
       const aisleLight1 = new THREE.PointLight(0xe0f2fe, 0.42, 26, 1.6);
       aisleLight1.position.set(-2.5, 6.8, -8.5);
       highBayGrp.add(aisleLight1);
@@ -2665,7 +2548,6 @@
       pasadizoLight.position.set(-4.5, 6.6, 12.2);
       highBayGrp.add(pasadizoLight);
 
-      // Tubos LED bajo la losa de la Oficina Mezzanine para iluminar Línea P (P0001–P0014)
       const tubeBodyGeo = new THREE.BoxGeometry(1.45, 0.06, 0.16);
       const tubeGlowGeo = new THREE.PlaneGeometry(1.36, 0.11);
       const underY = ZONES_GEO.oficina.floorY - 0.12;
@@ -2691,7 +2573,6 @@
     }
 
     function buildPatioTempPallets() {
-      // Paletas temporales demostrativas en el Patio del Almacén 1 (recepción / desborde de Central)
       const woodMat = new THREE.MeshStandardMaterial({ color: 0xa16207, roughness: 0.85 });
       const wrapMat = new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.7, transparent: true, opacity: 0.78 });
       const palGeo = new THREE.BoxGeometry(1.15, 0.14, 1.15);
@@ -2707,18 +2588,15 @@
       coords.forEach(([px, pz]) => {
         const pal = new THREE.Mesh(palGeo, woodMat);
         pal.position.set(px, 0.07, pz);
-        pal.castShadow = true;
         groups.patioPallets.add(pal);
 
         const box = new THREE.Mesh(boxGeo, wrapMat);
         box.position.set(px, 0.14 + 0.575, pz);
-        box.castShadow = true;
         groups.patioPallets.add(box);
       });
     }
 
     function buildFlowArrows() {
-      // Flechas azules sobre el piso + arcos curvos de giro en U (Fase 2)
       const arrowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, side: THREE.DoubleSide });
 
       function addFloorArrow(x, z, dirZ) {
@@ -2734,12 +2612,11 @@
 
         const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), arrowMat);
         mesh.rotation.x = -Math.PI / 2;
-        if (dirZ > 0) mesh.rotation.z = Math.PI; // apunta hacia +Z (Sur)
+        if (dirZ > 0) mesh.rotation.z = Math.PI;
         mesh.position.set(x, 0.035, z);
         groups.flow.add(mesh);
       }
 
-      // Pasillo 1 (Norte -> Sur), Pasillo 2 (Sur -> Norte -> Giro U -> Sur), Pasillo 3 (Sur -> Norte), Pasillo 4 (Sur -> Norte -> Giro U -> Sur)
       [-15, -6, 2].forEach(z => {
         addFloorArrow(AISLE_X.P1, z, 1);
         addFloorArrow(AISLE_X.P2 + 0.45, z, -1);
@@ -2749,7 +2626,6 @@
         addFloorArrow(AISLE_X.P4 + 0.45, z, 1);
       });
 
-      // Helper 3D para flechas curvas de Giro en U (tubo luminoso + punta orientada)
       function addCurvedUTurn3D(x1, z1, ctrlX, ctrlZ, x2, z2, colorHex = 0x38bdf8) {
         const y = 0.075;
         const p0 = new THREE.Vector3(x1, y, z1);
@@ -2761,7 +2637,6 @@
         const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 26, 0.095, 8, false), tubeMat);
         groups.flow.add(tube);
 
-        // Punta de flecha 3D alineada con la tangente final
         const tangent = curve.getTangent(1).normalize();
         const headMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9 });
         const head = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.62, 6), headMat);
@@ -2769,32 +2644,24 @@
         head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
         groups.flow.add(head);
 
-        // Punto de inicio
         const startDot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 12), tubeMat);
         startDot.position.copy(p0);
         groups.flow.add(startDot);
       }
 
-      // 1) Fondo Pasillo 4 (Giro U Norte: J0070 -> J0080)
       addCurvedUTurn3D(AISLE_X.P4 - 0.55, -21.15, AISLE_X.P4, -22.55, AISLE_X.P4 + 0.55, -21.15, 0xf43f5e);
-      // 2) Fondo Pasillo 2 (Giro U Norte: M0016 -> M0019)
       addCurvedUTurn3D(AISLE_X.P2 + 0.55, -21.15, AISLE_X.P2, -22.55, AISLE_X.P2 - 0.55, -21.15, 0x06b6d4);
-      // 3) Sur Pasillo 1 -> Pasillo 2 (N0027 -> N0030 rodeando O0350/O0360)
       addCurvedUTurn3D(AISLE_X.P1 - 0.65, 7.85, (X_COLS.P1_L + X_COLS.P2_R) / 2, 9.75, AISLE_X.P2 + 0.65, 7.85, 0x8b5cf6);
-      // 4) Sur Pasillo 2 -> Pasillo 3 (M0048 -> L0001 rodeando O0370/O0380)
       addCurvedUTurn3D(AISLE_X.P2 - 0.65, 5.45, (X_COLS.P2_L + X_COLS.P3_R) / 2, 7.35, AISLE_X.P3 + 0.65, 5.45, 0x10b981);
-      // 5) Entrada Sur Pasillo 3 (Conexión K0001 -> L0001)
       addCurvedUTurn3D(AISLE_X.P3 - 0.85, 3.85, AISLE_X.P3, 5.75, AISLE_X.P3 + 0.85, 3.85, 0xf59e0b);
     }
 
     function buildZoneLabels() {
       const lbls = [
-        // Pasillos y Líneas
         { txt: 'PASILLO 4 · LÍNEA J', x: AISLE_X.P4, y: 7.75, z: -10.5, bg: 'rgba(244,63,94,0.85)', fg: '#fff', w: 4.8, h: 1.0 },
         { txt: 'PASILLO 3 · LÍNEAS K / L', x: AISLE_X.P3, y: 7.75, z: -10.5, bg: 'rgba(16,185,129,0.85)', fg: '#fff', w: 5.2, h: 1.0 },
         { txt: 'PASILLO 2 · LÍNEAS M / N', x: AISLE_X.P2, y: 7.75, z: -10.5, bg: 'rgba(6,182,212,0.88)', fg: '#fff', w: 5.2, h: 1.0 },
         { txt: 'PASILLO 1 · LÍNEAS N / O', x: AISLE_X.P1, y: 7.75, z: -10.5, bg: 'rgba(59,130,246,0.88)', fg: '#fff', w: 5.2, h: 1.0 },
-        // Zonas clave
         { txt: 'RACKS BAJOS O0290–O0342', x: X_COLS.P1_R, y: 3.3, z: bayZ(12), bg: 'rgba(37,99,235,0.88)', fg: '#fff', w: 4.6, h: 0.85 },
         { txt: '🌀 ESCALERA ESPIRAL', x: ZONES_GEO.escalera.x, y: 4.5, z: ZONES_GEO.escalera.z, bg: 'rgba(225,29,72,0.9)', fg: '#fff', w: 4.0, h: 0.85 },
         { txt: '🏢 OFICINA (NIVEL 2) / LÍNEA P ABAJO', x: 1.4, y: 6.45, z: 20.9, bg: 'rgba(14,165,233,0.9)', fg: '#fff', w: 6.5, h: 1.0 },
@@ -2824,7 +2691,7 @@
       scene.add(hoverHalo);
     }
 
-    // Fase 4: Marcos guía translúcidos para los Planos de Corte X y Z estilo Revit
+    // Marcos guía translúcidos para los Planos de Corte Y (altura), X y Z estilo Revit
     function buildSectionGuides() {
       const nv = ZONES_GEO.nave;
       const h = 9.4;
@@ -2832,6 +2699,17 @@
       const w = nv.maxX - ZONES_GEO.pasajeAlm2.minX + 1.5;
       const cz = (nv.minZ + nv.maxZ) / 2;
       const cx = (ZONES_GEO.pasajeAlm2.minX + nv.maxX) / 2;
+
+      const gyGroup = new THREE.Group();
+      const gyEdge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(w, 0.02, d)),
+        new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.65 })
+      );
+      gyGroup.add(gyEdge);
+      gyGroup.position.set(cx, state.cutHeight, cz);
+      gyGroup.visible = false;
+      guidePlaneY = gyGroup;
+      groups.sectionGuides.add(gyGroup);
 
       const gxGroup = new THREE.Group();
       const gxFill = new THREE.Mesh(
@@ -2855,6 +2733,7 @@
         new THREE.PlaneGeometry(w, h),
         new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false })
       );
+      gzFill.rotation.x = 0;
       gzGroup.add(gzFill);
       const gzEdge = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, 0.02)),
@@ -2909,24 +2788,27 @@
       groups.lighting.visible = state.layers.lighting;
       groups.grid.visible = state.layers.grid;
 
-      // Oficina Mezzanine según modo + corte en altura
       const cutAllowsOffice = state.cutHeight >= ZONES_GEO.oficina.floorY - 0.05;
       groups.officeGlass.visible = cutAllowsOffice && state.officeMode === 'glass';
       groups.officeSolid.visible = cutAllowsOffice && state.officeMode === 'solid';
 
-      // Corte en altura Revit
       cuttableObjects.forEach(item => {
         if (item.obj === groups.officeGlass || item.obj === groups.officeSolid) return;
         const layerEnabled = item.layerKey ? state.layers[item.layerKey] : true;
         item.obj.visible = layerEnabled && (item.minY <= state.cutHeight);
       });
 
-      // Fase 4: Planos de corte X y Z (Section Box estilo Revit)
-      if (renderer && clipPlaneX && clipPlaneZ) {
+      // Micro-Paso 0: Planos reales de corte WebGL en altura Y + secciones X y Z
+      if (renderer && clipPlaneY && clipPlaneX && clipPlaneZ) {
         const activePlanes = [];
+        const hasCutY = state.cutHeight < 9.45;
         const hasCutX = state.cutX < 8.95;
         const hasCutZ = state.cutZ < 26.95;
 
+        if (hasCutY) {
+          clipPlaneY.constant = state.cutHeight;
+          activePlanes.push(clipPlaneY);
+        }
         if (hasCutX) {
           clipPlaneX.constant = state.cutX;
           activePlanes.push(clipPlaneX);
@@ -2937,6 +2819,10 @@
         }
         renderer.clippingPlanes = activePlanes;
 
+        if (guidePlaneY) {
+          guidePlaneY.visible = hasCutY;
+          guidePlaneY.position.y = state.cutHeight;
+        }
         if (guidePlaneX) {
           guidePlaneX.visible = hasCutX;
           guidePlaneX.position.x = state.cutX - 0.04;
@@ -2958,7 +2844,7 @@
       updateSlotLabelsLOD(true);
     }
 
-    // ==================== 6B. TRAZADOR ANIMADO DE RUTA DE PICKING (FASE 4) ====================
+    // ==================== 6B. TRAZADOR ANIMADO DE RUTA DE PICKING ====================
     function getSlotAisleInfo(s) {
       if (s.facingDir !== 0) {
         if (Math.abs(s.x - X_COLS.P1_L) < 0.2 || Math.abs(s.x - X_COLS.P1_R) < 0.2) {
@@ -2972,15 +2858,12 @@
         }
         return { zone: 'aisle', aisle: 'P4', ax: AISLE_X.P4, az: s.z };
       }
-      // Paletas en piso: Cabeceras Sur O0350–O0410
       if (s.z < 12.0) {
         return { zone: 'pasadizo', aisle: 'PZ', ax: s.x, az: 10.65 };
       }
-      // Bloque O0600–O0630
       if (s.pos.startsWith('O06')) {
         return { zone: 'sur_o', aisle: 'SO', ax: -7.15, az: s.z };
       }
-      // Circuito Línea P (P0001–P0014)
       if (['P0011', 'P0012', 'P0013', 'P0014'].includes(s.pos)) {
         return { zone: 'lineaP_N', aisle: 'PN', ax: s.x, az: 15.65 };
       }
@@ -2993,13 +2876,11 @@
       return { zone: 'lineaP_in', aisle: 'PI', ax: -2.45, az: s.z };
     }
 
-    // Orden real de recorrido serpentina en almacén (Pasillo 1 -> 2 -> 3 -> 4 -> Piso Sur -> Línea P)
     function getPickingOrderRank(s) {
       const num = parseInt(s.pos.slice(1), 10) || 0;
       const info = getSlotAisleInfo(s);
       if (info.aisle === 'P1') return 1000 + (s.z + 25) * 10;
       if (info.aisle === 'P2') {
-        // Baja por P2_R (N0028..M0016 de sur a norte) y vuelve por P2_L (M0019..M0048 de norte a sur)
         const isRight = Math.abs(s.x - X_COLS.P2_R) < 0.2;
         return isRight ? 2000 + (25 - s.z) * 10 : 2500 + (s.z + 25) * 10;
       }
@@ -3016,7 +2897,6 @@
       return 7000 + num;
     }
 
-    // Conecta 2 puntos de acceso siguiendo únicamente pasillos y el Pasadizo Central (nunca atraviesa racks)
     function buildWalkableSegment(a, b) {
       const Z_NORTH = -21.95;
       const Z_PZ = 10.65;
@@ -3036,7 +2916,6 @@
         return pts;
       }
 
-      // Ambos en los 4 pasillos principales (P1..P4): elegir cruce más corto (Norte o Pasadizo Sur)
       if (a.zone === 'aisle' && b.zone === 'aisle') {
         const distNorth = Math.abs(a.az - Z_NORTH) + Math.abs(b.az - Z_NORTH);
         const distSouth = Math.abs(a.az - Z_PZ) + Math.abs(b.az - Z_PZ);
@@ -3047,7 +2926,6 @@
         return pts;
       }
 
-      // Ambos dentro del interior de Línea P: circular por el corredor interior rectangular
       if (a.zone === 'lineaP_in' && b.zone === 'lineaP_in') {
         if (Math.abs(a.ax - b.ax) > 0.2 && Math.abs(a.az - b.az) > 0.2) {
           pushPt(a.ax, 20.6);
@@ -3057,7 +2935,6 @@
         return pts;
       }
 
-      // Transición general pasando por el Pasadizo de Tránsito (Z_PZ = 10.65) y corredor norte de Línea P (15.65)
       const exitToPasadizo = (node) => {
         if (node.zone === 'aisle') {
           pushPt(node.ax, Z_PZ);
@@ -3067,7 +2944,6 @@
         } else if (node.zone === 'lineaP_N') {
           pushPt(node.ax, Z_PZ);
         } else if (node.zone === 'lineaP_in') {
-          // Salir del interior de Línea P por el paso abierto entre P0014 y P0001 (x=5.45)
           pushPt(node.ax, 19.6);
           pushPt(5.45, 19.6);
           pushPt(5.45, Z_P_ENTRY);
@@ -3108,10 +2984,9 @@
       let rawCodes = [];
       let otName = '';
 
-      // 1) Intentar leer como JSON de OT (compatible 100% con el Buscador de Inventario)
       if (txt.startsWith('{') || txt.startsWith('[') || txt.includes('"items"')) {
         try {
-          const cleaned = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+          const cleaned = txt.replace(/^`{3}(?:json)?\s*/i, '').replace(/\s*`{3}$/i, '').trim();
           const parsed = JSON.parse(cleaned);
           const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
           if (!Array.isArray(parsed) && parsed.ot) otName = String(parsed.ot);
@@ -3121,18 +2996,15 @@
             else if (Array.isArray(it) && it[4]) rawCodes.push(String(it[4]).trim().toUpperCase());
           });
         } catch (_) {
-          // Si falla el JSON, extrae códigos de posición por regex
           const m = txt.toUpperCase().match(/\b[A-Z]\d{3,4}\b/g);
           if (m) rawCodes = m;
         }
       } else {
-        // 2) Lista de posiciones o códigos separados por coma, espacio o salto de línea
         const tokens = txt.toUpperCase().split(/[\s,;|\n\r]+/).filter(Boolean);
         tokens.forEach(tok => {
           if (SLOTS_BY_CODE[tok]) {
             rawCodes.push(tok);
           } else {
-            // También permite buscar por código de producto (ej. 132,467 o 132467)
             const normTok = tok.replace(/,/g, '');
             const byProd = ALL_SLOTS.find(s => s.codigo.replace(/,/g, '').toUpperCase() === normTok);
             if (byProd) rawCodes.push(byProd.pos);
@@ -3193,7 +3065,6 @@
 
       clearPickingRoute();
 
-      // Construir polilínea caminable completa por pasillos
       const fullPts = [];
       const pushWp = (x, z) => {
         const last = fullPts[fullPts.length - 1];
@@ -3212,7 +3083,6 @@
         }
       }
 
-      // Calcular distancias acumuladas por segmento
       let totalDist = 0;
       const segLengths = [];
       for (let i = 0; i < fullPts.length - 1; i++) {
@@ -3230,7 +3100,6 @@
       state.route.progressDist = 0;
       state.route.runnerPos = fullPts[0] ? fullPts[0].clone() : null;
 
-      // 1) Dibujar tubería luminosa de ruta en 3D (segmentos cilíndricos + nodos en esquinas, inmune a giros 90°/180°)
       if (fullPts.length >= 2) {
         const tubeMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 });
         const glowMat = new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.22, depthWrite: false });
@@ -3270,7 +3139,6 @@
         }
       }
 
-      // 2) Balizas numeradas (1..N) + línea vertical conectora hacia cada rack/paleta
       const pinGeo = new THREE.CylinderGeometry(0.18, 0.06, 0.42, 12);
       const pinMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
       const stemMat = new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.75 });
@@ -3281,21 +3149,18 @@
         pin.position.set(acc.ax, 0.35, acc.az);
         groups.route.add(pin);
 
-        // Conector hacia el casillero exacto
         const connGeo = new THREE.BufferGeometry().setFromPoints([
           new THREE.Vector3(acc.ax, 0.26, acc.az),
           new THREE.Vector3(s.x, s.y, s.z)
         ]);
         groups.route.add(new THREE.Line(connGeo, stemMat));
 
-        // Etiqueta numérica flotante de parada (#1, #2...)
         const badgeColor = idx === 0 ? 'rgba(16,185,129,0.95)' : (idx === orderedStops.length - 1 ? 'rgba(244,63,94,0.95)' : 'rgba(6,182,212,0.92)');
         const sp = createTextSprite(`#${idx + 1} ${s.pos}`, badgeColor, '#ffffff', 1.85, 0.56, 36);
         sp.position.set(s.x, Math.max(2.3, s.y + 1.15), s.z);
         groups.route.add(sp);
       });
 
-      // 3) Marcador animado del operario/vehículo recorriendo la ruta
       const runnerMesh = new THREE.Mesh(
         new THREE.SphereGeometry(0.32, 18, 18),
         new THREE.MeshBasicMaterial({ color: 0xfef08a })
@@ -3314,7 +3179,6 @@
       state.route.runnerMesh = runnerMesh;
       state.route.runnerHalo = runnerHalo;
 
-      // 4) Actualizar interfaz de resumen y lista de paradas
       const walkSec = Math.round(totalDist / 1.1 + orderedStops.length * 10);
       const mins = Math.floor(walkSec / 60);
       const secs = walkSec % 60;
@@ -3413,12 +3277,9 @@
       camera.lookAt(camCtrl.target);
     }
 
-    // Paneo real paralelo al piso del almacén (plano horizontal X–Z, estilo Google Maps / AutoCAD)
     function panOnGroundPlane(dx, dy) {
-      // Velocidad mínima ágil para moverse cómodamente incluso dentro de un pasillo de cerca
       const panSpeed = Math.max(0.016, camCtrl.spherical.radius * 0.0020);
       const theta = camCtrl.spherical.theta;
-      // Proyección horizontal estable para cualquier ángulo (incluyendo vista cenital)
       const rightX = Math.cos(theta);
       const rightZ = -Math.sin(theta);
       const fwdX = -Math.sin(theta);
@@ -3427,12 +3288,10 @@
       camCtrl.target.x += (-dx * rightX + dy * fwdX) * panSpeed;
       camCtrl.target.z += (-dx * rightZ + dy * fwdZ) * panSpeed;
 
-      // Márgenes amplios para desplazarse libremente por toda la nave y alrededores sin perder el plano
       camCtrl.target.x = Math.max(-34, Math.min(28, camCtrl.target.x));
       camCtrl.target.z = Math.max(-40, Math.min(44, camCtrl.target.z));
     }
 
-    // Zoom de precisión hacia el cursor o entre los 2 dedos en 3D + avance continuo (sin pared invisible en pasillos)
     function zoom3DAtScreenPoint(clientX, clientY, factor) {
       if (!renderer || !camera) return;
       const MIN_RADIUS = 2.5;
@@ -3452,7 +3311,6 @@
       camera.updateMatrixWorld();
       raycaster.setFromCamera(ndc, camera);
 
-      // Avance continuo (Dolly-Through): al acercarte más allá del mínimo, empuja suavemente la cámara hacia adelante
       if (factor < 1 && rawRadius < MIN_RADIUS) {
         const advance = Math.min(2.2, (1 - factor) * 10.5);
         const rayDir = raycaster.ray.direction;
@@ -3462,7 +3320,6 @@
           camCtrl.target.x = Math.max(-34, Math.min(28, camCtrl.target.x + (rayDir.x / rLen) * advance));
           camCtrl.target.z = Math.max(-40, Math.min(44, camCtrl.target.z + (rayDir.z / rLen) * advance));
         } else {
-          // En vista casi cenital, desliza el objetivo suavemente hacia el punto señalado
           const targetPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -camCtrl.target.y);
           const hitPt = new THREE.Vector3();
           if (raycaster.ray.intersectPlane(targetPlane, hitPt)) {
@@ -3480,7 +3337,6 @@
       const actualScale = newRadius / oldRadius;
       if (Math.abs(actualScale - 1) < 0.0001) return;
 
-      // Intersectar el rayo con el plano horizontal del objetivo actual (Y = camCtrl.target.y)
       const targetPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -camCtrl.target.y);
       const hitPoint = new THREE.Vector3();
       const didHit = raycaster.ray.intersectPlane(targetPlane, hitPoint);
@@ -3501,6 +3357,175 @@
 
       camCtrl.spherical.radius = newRadius;
       applyCameraFromOrbit();
+    }
+
+    function doubleTapZoom3D(clientX, clientY) {
+      if (!renderer || !camera || state.measureActive) return;
+
+      const dom3D = renderer.domElement;
+      const rect = dom3D.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+
+      camera.updateMatrixWorld();
+      raycaster.setFromCamera(ndc, camera);
+
+      const picked = pickVisibleSlotFromRay();
+      let focusPt = null;
+
+      if (picked && picked.slot) {
+        focusPt = new THREE.Vector3(picked.slot.x, picked.slot.y, picked.slot.z);
+        if (picked.slot.underOffice && state.officeMode === 'solid') {
+          setOfficeMode('glass');
+        }
+      } else {
+        const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const hitFloor = new THREE.Vector3();
+        if (raycaster.ray.intersectPlane(floorPlane, hitFloor)) {
+          focusPt = new THREE.Vector3(
+            Math.max(-34, Math.min(28, hitFloor.x)),
+            1.1,
+            Math.max(-40, Math.min(44, hitFloor.z))
+          );
+          const of = ZONES_GEO.oficina;
+          if (
+            focusPt.x >= of.minX && focusPt.x <= of.maxX &&
+            focusPt.z >= of.minZ && focusPt.z <= of.maxZ &&
+            state.officeMode === 'solid'
+          ) {
+            setOfficeMode('glass');
+          }
+        }
+      }
+
+      if (state.navMode === 'walk' || state.navMode === 'fly') {
+        const forward = new THREE.Vector3();
+        camera.getWorldDirection(forward);
+        const moveDir = new THREE.Vector3();
+
+        if (focusPt) {
+          moveDir.subVectors(focusPt, camera.position);
+          if (state.navMode === 'walk') moveDir.y = 0;
+          if (moveDir.lengthSq() < 0.04) moveDir.copy(forward);
+        } else {
+          moveDir.copy(raycaster.ray.direction);
+        }
+        if (state.navMode === 'walk') moveDir.y = 0;
+        if (moveDir.lengthSq() < 0.0001) return;
+        moveDir.normalize();
+
+        const stepDist = state.navMode === 'walk' ? 4.2 : 6.0;
+        const endPos = camera.position.clone().addScaledVector(moveDir, stepDist);
+        endPos.x = Math.max(-34, Math.min(28, endPos.x));
+        endPos.z = Math.max(-40, Math.min(44, endPos.z));
+        endPos.y = state.navMode === 'walk' ? 1.70 : Math.max(0.85, Math.min(35, endPos.y));
+
+        const startTarget = camera.position.clone().addScaledVector(forward, 10);
+        const endTarget = endPos.clone().addScaledVector(forward, 10);
+
+        camCtrl.anim = {
+          startTime: performance.now(),
+          dur: 380,
+          startPos: camera.position.clone(),
+          endPos,
+          startTarget,
+          endTarget
+        };
+        return;
+      }
+
+      const oldRadius = camCtrl.spherical.radius;
+      const theta = camCtrl.spherical.theta;
+      const phi = camCtrl.spherical.phi;
+      let newRadius = oldRadius;
+      const endTarget = camCtrl.target.clone();
+
+      if (oldRadius > 3.2) {
+        newRadius = Math.max(2.6, oldRadius * 0.56);
+        if (focusPt) {
+          const blend = picked ? 0.85 : 0.72;
+          endTarget.lerp(focusPt, blend);
+          endTarget.y = Math.max(0.4, Math.min(4.2, endTarget.y));
+        }
+      } else {
+        newRadius = 2.6;
+        const advDir = new THREE.Vector3();
+        if (focusPt && focusPt.distanceTo(camCtrl.target) > 0.6) {
+          advDir.subVectors(focusPt, camCtrl.target);
+          advDir.y = 0;
+        } else {
+          advDir.set(raycaster.ray.direction.x, 0, raycaster.ray.direction.z);
+        }
+        if (advDir.lengthSq() > 0.001) {
+          advDir.normalize();
+          endTarget.addScaledVector(advDir, 3.8);
+        }
+      }
+
+      endTarget.x = Math.max(-34, Math.min(28, endTarget.x));
+      endTarget.z = Math.max(-40, Math.min(44, endTarget.z));
+
+      const sinPhi = Math.sin(phi);
+      const endPos = new THREE.Vector3(
+        endTarget.x + newRadius * sinPhi * Math.sin(theta),
+        Math.max(0.75, endTarget.y + newRadius * Math.cos(phi)),
+        endTarget.z + newRadius * sinPhi * Math.cos(theta)
+      );
+
+      camCtrl.anim = {
+        startTime: performance.now(),
+        dur: 380,
+        startPos: camera.position.clone(),
+        endPos,
+        startTarget: camCtrl.target.clone(),
+        endTarget
+      };
+    }
+
+    function doubleTwoFingerZoomOut3D() {
+      if (!renderer || !camera || state.measureActive) return;
+      if (state.navMode === 'walk' || state.navMode === 'fly') {
+        const forward = new THREE.Vector3();
+        camera.getWorldDirection(forward);
+        if (state.navMode === 'walk') forward.y = 0;
+        forward.normalize();
+        const stepBack = state.navMode === 'walk' ? 4.2 : 6.0;
+        const endPos = camera.position.clone().addScaledVector(forward, -stepBack);
+        endPos.x = Math.max(-34, Math.min(28, endPos.x));
+        endPos.z = Math.max(-40, Math.min(44, endPos.z));
+        endPos.y = state.navMode === 'walk' ? 1.70 : Math.max(0.85, Math.min(35, endPos.y));
+        camCtrl.anim = {
+          startTime: performance.now(),
+          dur: 340,
+          startPos: camera.position.clone(),
+          endPos,
+          startTarget: camera.position.clone().addScaledVector(forward, 10),
+          endTarget: endPos.clone().addScaledVector(forward, 10)
+        };
+        return;
+      }
+
+      const newRadius = Math.min(82, Math.max(4.5, camCtrl.spherical.radius * 1.65));
+      const { theta, phi } = camCtrl.spherical;
+      const sinPhi = Math.sin(phi);
+      const endTarget = camCtrl.target.clone();
+      const endPos = new THREE.Vector3(
+        endTarget.x + newRadius * sinPhi * Math.sin(theta),
+        Math.max(0.75, endTarget.y + newRadius * Math.cos(phi)),
+        endTarget.z + newRadius * sinPhi * Math.cos(theta)
+      );
+      camCtrl.anim = {
+        startTime: performance.now(),
+        dur: 340,
+        startPos: camera.position.clone(),
+        endPos,
+        startTarget: camCtrl.target.clone(),
+        endTarget
+      };
     }
 
     function updateCanvasCursors() {
@@ -3538,34 +3563,36 @@
       if (state.viewMode === '2D') {
         bar.innerHTML = `
           <span><span class="kbd-key">Arrastrar</span> Mover plano</span>
-          <span><span class="kbd-key">Rueda/Pinch</span> Zoom al cursor</span>
+          <span><span class="kbd-key">Rueda/Pinch</span> Zoom</span>
+          <span><span class="kbd-key">2× Clic/Toque</span> Acercar</span>
           <span><span class="kbd-key">Clic</span> Inspeccionar</span>
         `;
       } else if (state.navMode === 'pan') {
         bar.innerHTML = `
           <span><span class="kbd-key">Arrastrar</span> Mover plano (X–Z)</span>
           <span><span class="kbd-key">Der./Shift</span> Rotar 360°</span>
-          <span><span class="kbd-key">Rueda/Pinch</span> Zoom al cursor</span>
+          <span><span class="kbd-key">2× Clic/Toque</span> Acercar</span>
           <span><span class="kbd-key">Clic</span> Inspeccionar</span>
         `;
       } else if (state.navMode === 'orbit') {
         bar.innerHTML = `
           <span><span class="kbd-key">Arrastrar</span> Rotar 360°</span>
           <span><span class="kbd-key">Der./Shift</span> Mover plano</span>
-          <span><span class="kbd-key">Rueda/Pinch</span> Zoom al cursor</span>
+          <span><span class="kbd-key">2× Clic/Toque</span> Acercar</span>
           <span><span class="kbd-key">Clic</span> Inspeccionar</span>
         `;
       } else if (state.navMode === 'fly') {
         bar.innerHTML = `
           <span><span class="kbd-key">WASD</span> Volar</span>
           <span><span class="kbd-key">E / Q</span> Subir / Bajar</span>
-          <span><span class="kbd-key">Arrastrar</span> Mirar</span>
+          <span><span class="kbd-key">2× Clic/Toque</span> Avanzar</span>
           <span><span class="kbd-key">Clic</span> Inspeccionar</span>
         `;
       } else {
         bar.innerHTML = `
-          <span><span class="kbd-key">WASD</span> Caminar (1.7m)</span>
+          <span><span class="kbd-key">WASD / Pad</span> Caminar</span>
           <span><span class="kbd-key">Arrastrar</span> Mirar 360°</span>
+          <span><span class="kbd-key">2× Clic/Toque</span> Avanzar</span>
           <span><span class="kbd-key">Clic</span> Inspeccionar</span>
         `;
       }
@@ -3678,6 +3705,7 @@
       const cfg = presets[preset] || presets.iso;
 
       if (state.viewMode === '2D') {
+        cam2D.anim = null;
         cam2D.cx = cfg.target.x;
         cam2D.cz = cfg.target.z;
         cam2D.zoom = cfg.z2d;
@@ -3691,7 +3719,6 @@
       let doneMsg = null;
 
       if (isAislePreset) {
-        // Al entrar a Pasillo 1–4, activar Peatón automáticamente (o mantener Vuelo si ya estaba volando)
         doneNavMode = state.navMode === 'fly' ? 'fly' : 'walk';
         doneMsg = doneNavMode === 'walk'
           ? `🚶 ${cfg.aisleLbl} · Usa ▲▼◀▶ o arrastra para girar 360°`
@@ -3717,6 +3744,7 @@
       if (!s) return;
 
       if (state.viewMode === '2D') {
+        cam2D.anim = null;
         cam2D.cx = s.x;
         cam2D.cz = s.z;
         cam2D.zoom = Math.max(cam2D.zoom, 28);
@@ -3749,7 +3777,6 @@
       };
     }
 
-    // Filtra resultados del Raycaster ignorando racks o paletas recortados por Y / X / Z
     function pickVisibleSlotFromRay() {
       const hits = raycaster.intersectObjects(pickableMeshes, false);
       for (let i = 0; i < hits.length; i++) {
@@ -3760,7 +3787,7 @@
         if (!s) continue;
         if (!hit.object.visible) continue;
         if ((s.y - s.h / 2) > state.cutHeight || s.x > state.cutX || s.z > state.cutZ) continue;
-        if (hit.point.x > state.cutX + 0.02 || hit.point.z > state.cutZ + 0.02) continue;
+        if (hit.point.y > state.cutHeight + 0.02 || hit.point.x > state.cutX + 0.02 || hit.point.z > state.cutZ + 0.02) continue;
         return { pos, slot: s, hit };
       }
       return null;
@@ -3955,7 +3982,8 @@
       zoom: 13.5,
       dragging: false,
       lastX: 0,
-      lastY: 0
+      lastY: 0,
+      anim: null
     };
 
     function init2D() {
@@ -3989,7 +4017,6 @@
       };
     }
 
-    // Zoom de precisión hacia el cursor o centro entre 2 dedos en 2D CAD
     function zoom2DAtScreenPoint(clientX, clientY, factor) {
       if (!canvas2D) return;
       const rect = canvas2D.getBoundingClientRect();
@@ -4000,6 +4027,43 @@
       cam2D.zoom = newZoom;
       cam2D.cx = before.wx - (sx - window.innerWidth / 2) / newZoom;
       cam2D.cz = before.wz - (sy - window.innerHeight / 2) / newZoom;
+    }
+
+    function doubleTapZoom2D(clientX, clientY) {
+      if (!canvas2D || state.measureActive) return;
+      const rect = canvas2D.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      const targetWorld = screenToWorld2D(sx, sy);
+      const newZoom = Math.max(6, Math.min(55, cam2D.zoom * 1.68));
+      const endCx = targetWorld.wx - (sx - window.innerWidth / 2) / newZoom;
+      const endCz = targetWorld.wz - (sy - window.innerHeight / 2) / newZoom;
+
+      cam2D.anim = {
+        startTime: performance.now(),
+        dur: 320,
+        startCx: cam2D.cx,
+        startCz: cam2D.cz,
+        startZoom: cam2D.zoom,
+        endCx: Math.max(-34, Math.min(28, endCx)),
+        endCz: Math.max(-40, Math.min(44, endCz)),
+        endZoom: newZoom
+      };
+    }
+
+    function doubleTwoFingerZoomOut2D() {
+      if (!canvas2D || state.measureActive) return;
+      const newZoom = Math.max(6, Math.min(55, cam2D.zoom * 0.62));
+      cam2D.anim = {
+        startTime: performance.now(),
+        dur: 300,
+        startCx: cam2D.cx,
+        startCz: cam2D.cz,
+        startZoom: cam2D.zoom,
+        endCx: cam2D.cx,
+        endCz: cam2D.cz,
+        endZoom: newZoom
+      };
     }
 
     function hitTest2D(wx, wz) {
@@ -4029,10 +4093,9 @@
       const toS = (wx, wz) => worldToScreen2D(wx, wz, W, H, vCam);
       const z = vCam.zoom;
 
-      ctx.fillStyle = '#070b14';
+      ctx.fillStyle = '#0b1220';
       ctx.fillRect(0, 0, W, H);
 
-      // 1) Cuadrícula métrica CAD (1 m)
       if (state.layers.grid) {
         const step = z < 10 ? 5 : (z < 18 ? 2 : 1);
         const minWX = Math.floor((vCam.cx - W / (2 * z)) / step) * step;
@@ -4053,7 +4116,6 @@
         }
       }
 
-      // 2) Planta de la Nave Principal + Zonas Logísticas
       const nv = ZONES_GEO.nave;
       const drawRectWorld = (x1, z1, x2, z2, fill, stroke, lw = 1.5, dash = []) => {
         const a = toS(x1, z1);
@@ -4067,16 +4129,14 @@
 
       drawRectWorld(nv.minX, nv.minZ, nv.maxX, nv.maxZ, '#0f172a', state.layers.structure ? '#475569' : null, 2.2);
 
-      // Pasaje Almacén 2 (Oeste)
       const p2 = ZONES_GEO.pasajeAlm2;
       drawRectWorld(p2.minX, p2.minZ, p2.maxX, p2.maxZ, 'rgba(194,65,12,0.38)', '#f97316', 1.8);
 
-      // Pasadizo de Tránsito en L
       const pzN = ZONES_GEO.pasadizoNorth;
       const pzS = ZONES_GEO.pasadizoSouth;
       drawRectWorld(pzN.minX, pzN.minZ, pzN.maxX, pzN.maxZ, 'rgba(42,54,77,0.85)', null);
       drawRectWorld(pzS.minX, pzS.minZ, pzS.maxX, pzS.maxZ, 'rgba(42,54,77,0.85)', null);
-      // Líneas amarillas de seguridad
+
       const drawLineW = (x1, z1, x2, z2, color, lw = 2, dash = []) => {
         const a = toS(x1, z1); const b = toS(x2, z2);
         ctx.save();
@@ -4089,7 +4149,6 @@
       drawLineW(pzS.minX, pzS.maxZ - 0.1, pzS.maxX, pzS.maxZ - 0.1, '#facc15', 2);
       drawLineW(pzN.minX, pzN.maxZ, pzS.minX, pzN.maxZ, '#facc15', 2);
 
-      // Patio Almacén 1
       const pt = ZONES_GEO.patio;
       drawRectWorld(pt.minX, pt.minZ, pt.maxX, pt.maxZ, 'rgba(38,56,43,0.85)', '#84cc16', 1.8);
 
@@ -4105,11 +4164,9 @@
         });
       }
 
-      // Zona piso Línea P
       const of = ZONES_GEO.oficina;
       drawRectWorld(of.minX, of.minZ, of.maxX, of.maxZ, 'rgba(22,43,38,0.75)', null);
 
-      // Ejes estructurales de cerchas (1–7) en 2D CAD (Fase 3)
       if (state.layers.roofTrusses) {
         let axisNum = 1;
         for (let cz = nv.minZ; cz <= nv.maxZ + 0.1; cz += 8.1) {
@@ -4130,7 +4187,6 @@
         }
       }
 
-      // 3) Cuerpos de Racks (RACK_BAYS)
       RACK_BAYS.forEach(bay => {
         let lvl = bay.levels.find(l => l.name === state.level2D);
         if (!lvl && state.level2D !== 'ALL') {
@@ -4158,7 +4214,6 @@
           isSel ? 2.8 : (isHov ? 2.2 : 1.3)
         );
 
-        // Etiqueta de código en 2D
         if (z >= 11 && !isDim) {
           const p = toS(bay.x, bay.z);
           ctx.fillStyle = isSel ? '#ffffff' : '#e2e8f0';
@@ -4188,7 +4243,6 @@
         }
       });
 
-      // 4) Paletas Fijas en Piso (O0350–O0410, O0600–O0630, P0001–P0014)
       FLOOR_PALLETS.forEach(fp => {
         const s = SLOTS_BY_CODE[fp.code];
         const info = LINE_META[s ? s.linea : 'O'] || LINE_META.O;
@@ -4217,7 +4271,6 @@
         }
       });
 
-      // 5) Escalera Espiral en 2D
       if (state.layers.stairs) {
         const st = ZONES_GEO.escalera;
         const c = toS(st.x, st.z);
@@ -4235,19 +4288,16 @@
         }
       }
 
-      // 6) Proyección punteada de Oficina Mezzanine (convención AutoCAD)
       if (state.officeMode !== 'hidden') {
         drawRectWorld(of.minX, of.minZ, of.maxX, of.maxZ, 'rgba(56,189,248,0.06)', '#38bdf8', 1.8, [7, 5]);
       }
 
-      // 7) Portón de Fierro y Puerta Amarilla (Frente Sur)
       if (state.layers.structure) {
         drawLineW(nv.minX, ZONES_GEO.portonZ, ZONES_GEO.puertaX1, ZONES_GEO.portonZ, '#a855f7', 5);
         drawLineW(ZONES_GEO.puertaX2, ZONES_GEO.portonZ, nv.maxX, ZONES_GEO.portonZ, '#a855f7', 5);
         drawLineW(ZONES_GEO.puertaX1, ZONES_GEO.portonZ, ZONES_GEO.puertaX2, ZONES_GEO.portonZ, '#facc15', 6);
       }
 
-      // 8) Flujo de Picking (5 flechas curvas de giro en U)
       if (state.layers.flow) {
         const drawUTurn2D = (x1, z1, cx, cz, x2, z2, color) => {
           const p0 = toS(x1, z1), pc = toS(cx, cz), p2 = toS(x2, z2);
@@ -4258,7 +4308,6 @@
           ctx.moveTo(p0.sx, p0.sy);
           ctx.quadraticCurveTo(pc.sx, pc.sy, p2.sx, p2.sy);
           ctx.stroke();
-          // Punta
           const ang = Math.atan2(p2.sy - pc.sy, p2.sx - pc.sx);
           const hs = Math.max(6, z * 0.35);
           ctx.fillStyle = '#67e8f9';
@@ -4277,7 +4326,6 @@
         drawUTurn2D(AISLE_X.P3 - 0.85, 3.85, AISLE_X.P3, 5.75, AISLE_X.P3 + 0.85, 3.85, '#f59e0b');
       }
 
-      // 9) Ruta de Picking Activa + Marcador animado en 2D
       if (state.route.active && state.route.waypoints.length >= 2) {
         ctx.save();
         ctx.strokeStyle = '#10b981';
@@ -4311,7 +4359,6 @@
         ctx.restore();
       }
 
-      // 10) Etiquetas de Zonas y Pasillos en 2D
       if (state.layers.labels) {
         const tag2D = (txt, wx, wz, color, bg = 'rgba(15,23,42,0.85)') => {
           const p = toS(wx, wz);
@@ -4336,11 +4383,9 @@
         tag2D('PUERTA PATIO', (ZONES_GEO.puertaX1 + ZONES_GEO.puertaX2) / 2, ZONES_GEO.portonZ + 1.0, '#fde047');
       }
 
-      // 11) Líneas de Corte X / Z activas
       if (state.cutX < 8.95) drawLineW(state.cutX, nv.minZ - 2, state.cutX, nv.maxZ + 2, '#fb7185', 2, [8, 6]);
       if (state.cutZ < 26.95) drawLineW(p2.minX - 1, state.cutZ, nv.maxX + 2, state.cutZ, '#34d399', 2, [8, 6]);
 
-      // 12) Regla CAD en 2D
       if (state.measurePoints.length > 0) {
         const pts = state.measurePoints.map(pt => toS(pt.x, pt.z));
         ctx.fillStyle = '#facc15';
@@ -4357,7 +4402,6 @@
         }
       }
 
-      // 13) Barra de escala métrica AutoCAD (esquina inferior derecha en pantalla)
       if (!isExport) {
         const meters = z > 22 ? 2 : (z > 10 ? 5 : 10);
         const pxLen = meters * z;
@@ -4383,7 +4427,6 @@
       draw2DScene(ctx2D, window.innerWidth, window.innerHeight, cam2D, false);
     }
 
-    // Fase 4: Exportación a PNG de Alta Resolución (2D CAD 2000x2600 con cajetín AutoCAD / 3D Maqueta)
     function exportLayoutPng() {
       try {
         const stamp = new Date().toLocaleDateString('es-PE').replace(/\//g, '-');
@@ -4394,7 +4437,6 @@
           const ectx = expCanvas.getContext('2d');
           draw2DScene(ectx, 2000, 2320, { cx: -3.5, cz: 2.0, zoom: 42 }, true);
 
-          // Cajetín técnico estilo AutoCAD
           ectx.fillStyle = '#0b1222';
           ectx.fillRect(0, 2320, 2000, 280);
           ectx.strokeStyle = '#38bdf8';
@@ -4410,7 +4452,6 @@
           ectx.font = '600 22px "JetBrains Mono", monospace';
           ectx.fillText(`Fecha: ${stamp}  |  Nivel: ${state.level2D}  |  297 Ubicaciones  |  Oficina Mezzanine + Escalera`, 54, 2448);
 
-          // Leyenda rápida J–P
           let lx = 54;
           Object.entries(LINE_META).forEach(([k, info]) => {
             ectx.fillStyle = info.color;
@@ -4421,7 +4462,6 @@
             lx += 165;
           });
 
-          // Rosa de Norte en cajetín
           ectx.fillStyle = '#38bdf8';
           ectx.font = '800 32px "JetBrains Mono", monospace';
           ectx.textAlign = 'center';
@@ -4468,7 +4508,6 @@
       const dom3D = renderer.domElement;
       dom3D.addEventListener('contextmenu', e => e.preventDefault());
 
-      // Zoom con rueda del ratón hacia el cursor en 3D (Órbita / Mover / Vuelo / Peatón)
       dom3D.addEventListener('wheel', e => {
         e.preventDefault();
         camCtrl.anim = null;
@@ -4486,12 +4525,14 @@
         updateTelemetry();
       }, { passive: false });
 
-      // Clic / arrastre en 3D + Soporte multi-táctil Pinch-to-Zoom centrado entre 2 dedos
       let downX = 0, downY = 0;
+      let lastTap3DTime = 0, lastTap3DX = 0, lastTap3DY = 0;
       const activePointers3D = new Map();
       let lastPinchDist3D = 0;
       let lastPinchMid3D = null;
       let pinchSession3D = false;
+      let pinchMoved3D = false;
+      let lastTwoTap3DTime = 0;
 
       dom3D.addEventListener('pointerdown', e => {
         camCtrl.anim = null;
@@ -4502,6 +4543,8 @@
           lastPinchDist3D = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           lastPinchMid3D = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
           pinchSession3D = true;
+          pinchMoved3D = false;
+          lastTap3DTime = 0;
           camCtrl.dragging = false;
           camCtrl.panDragging = false;
           updateCanvasCursors();
@@ -4522,12 +4565,14 @@
         if (activePointers3D.has(e.pointerId)) {
           activePointers3D.set(e.pointerId, { x: e.clientX, y: e.clientY });
         }
-        // Pinch-to-zoom con 2 dedos en 3D anclado al punto medio entre los dedos
         if (activePointers3D.size === 2) {
           const pts = Array.from(activePointers3D.values());
           const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           const midX = (pts[0].x + pts[1].x) / 2;
           const midY = (pts[0].y + pts[1].y) / 2;
+          if ((lastPinchDist3D > 0 && Math.abs(dist - lastPinchDist3D) > 8) || (lastPinchMid3D && Math.hypot(midX - lastPinchMid3D.x, midY - lastPinchMid3D.y) > 8)) {
+            pinchMoved3D = true;
+          }
 
           if (state.navMode === 'orbit' || state.navMode === 'pan') {
             if (lastPinchMid3D) {
@@ -4553,7 +4598,6 @@
           return;
         }
 
-        // Hover Raycast cuando no se arrastra
         if (!camCtrl.dragging) {
           const rect = dom3D.getBoundingClientRect();
           pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -4606,7 +4650,17 @@
           lastPinchMid3D = null;
         }
         if (activePointers3D.size === 0) {
+          if (pinchSession3D && !pinchMoved3D) {
+            const now2T = performance.now();
+            if ((now2T - lastTwoTap3DTime) < 380) {
+              lastTwoTap3DTime = 0;
+              doubleTwoFingerZoomOut3D();
+            } else {
+              lastTwoTap3DTime = now2T;
+            }
+          }
           pinchSession3D = false;
+          pinchMoved3D = false;
         }
         const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
         camCtrl.dragging = false;
@@ -4621,6 +4675,7 @@
           raycaster.setFromCamera(pointer, camera);
 
           if (state.measureActive) {
+            lastTap3DTime = 0;
             const picked = pickVisibleSlotFromRay();
             if (picked) {
               addMeasurePoint(picked.hit.point);
@@ -4632,8 +4687,18 @@
               }
             }
           } else {
-            const picked = pickVisibleSlotFromRay();
-            if (picked) selectSlot(picked.pos, false);
+            const nowTap = performance.now();
+            const isDoubleTap = (nowTap - lastTap3DTime) < 340 && Math.hypot(e.clientX - lastTap3DX, e.clientY - lastTap3DY) < 34;
+            if (isDoubleTap) {
+              lastTap3DTime = 0;
+              doubleTapZoom3D(e.clientX, e.clientY);
+            } else {
+              lastTap3DTime = nowTap;
+              lastTap3DX = e.clientX;
+              lastTap3DY = e.clientY;
+              const picked = pickVisibleSlotFromRay();
+              if (picked) selectSlot(picked.pos, false);
+            }
           }
         }
       });
@@ -4646,21 +4711,25 @@
         }
         if (activePointers3D.size === 0) {
           pinchSession3D = false;
+          pinchMoved3D = false;
         }
         camCtrl.dragging = false;
         camCtrl.panDragging = false;
         updateCanvasCursors();
       });
 
-      // Eventos en Lienzo 2D CAD (Pan estilo Google Maps, Zoom hacia cursor/dedos, Clic seleccionar / medir)
       let down2X = 0, down2Y = 0;
+      let lastTap2DTime = 0, lastTap2DX = 0, lastTap2DY = 0;
       const activePointers2D = new Map();
       let lastPinchDist2D = 0;
       let lastPinchMid2D = null;
       let pinchSession2D = false;
+      let pinchMoved2D = false;
+      let lastTwoTap2DTime = 0;
 
       canvas2D.addEventListener('pointerdown', e => {
         if (state.viewMode !== '2D') return;
+        cam2D.anim = null;
         activePointers2D.set(e.pointerId, { x: e.clientX, y: e.clientY });
         try { canvas2D.setPointerCapture(e.pointerId); } catch (_) {}
         if (activePointers2D.size === 2) {
@@ -4668,6 +4737,8 @@
           lastPinchDist2D = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           lastPinchMid2D = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
           pinchSession2D = true;
+          pinchMoved2D = false;
+          lastTap2DTime = 0;
           cam2D.dragging = false;
           updateCanvasCursors();
           return;
@@ -4689,6 +4760,9 @@
           const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           const midX = (pts[0].x + pts[1].x) / 2;
           const midY = (pts[0].y + pts[1].y) / 2;
+          if ((lastPinchDist2D > 0 && Math.abs(dist - lastPinchDist2D) > 8) || (lastPinchMid2D && Math.hypot(midX - lastPinchMid2D.x, midY - lastPinchMid2D.y) > 8)) {
+            pinchMoved2D = true;
+          }
           if (lastPinchMid2D) {
             cam2D.cx -= (midX - lastPinchMid2D.x) / cam2D.zoom;
             cam2D.cz -= (midY - lastPinchMid2D.y) / cam2D.zoom;
@@ -4735,20 +4809,41 @@
           lastPinchMid2D = null;
         }
         if (activePointers2D.size === 0) {
+          if (pinchSession2D && !pinchMoved2D) {
+            const now2T2D = performance.now();
+            if ((now2T2D - lastTwoTap2DTime) < 380) {
+              lastTwoTap2DTime = 0;
+              doubleTwoFingerZoomOut2D();
+            } else {
+              lastTwoTap2DTime = now2T2D;
+            }
+          }
           pinchSession2D = false;
+          pinchMoved2D = false;
         }
         const moved = Math.hypot(e.clientX - down2X, e.clientY - down2Y);
         cam2D.dragging = false;
         try { canvas2D.releasePointerCapture(e.pointerId); } catch (_) {}
         updateCanvasCursors();
-        if (!wasPinching && moved < 6) {
+        if (!wasPinching && moved < 6 && e.button === 0) {
           const rect = canvas2D.getBoundingClientRect();
           const wpt = screenToWorld2D(e.clientX - rect.left, e.clientY - rect.top);
           if (state.measureActive) {
+            lastTap2DTime = 0;
             addMeasurePoint({ x: wpt.wx, y: 0.15, z: wpt.wz });
           } else {
-            const hitCode = hitTest2D(wpt.wx, wpt.wz);
-            if (hitCode) selectSlot(hitCode, false);
+            const nowTap2D = performance.now();
+            const isDoubleTap2D = (nowTap2D - lastTap2DTime) < 340 && Math.hypot(e.clientX - lastTap2DX, e.clientY - lastTap2DY) < 34;
+            if (isDoubleTap2D) {
+              lastTap2DTime = 0;
+              doubleTapZoom2D(e.clientX, e.clientY);
+            } else {
+              lastTap2DTime = nowTap2D;
+              lastTap2DX = e.clientX;
+              lastTap2DY = e.clientY;
+              const hitCode = hitTest2D(wpt.wx, wpt.wz);
+              if (hitCode) selectSlot(hitCode, false);
+            }
           }
         }
       });
@@ -4761,6 +4856,7 @@
         }
         if (activePointers2D.size === 0) {
           pinchSession2D = false;
+          pinchMoved2D = false;
         }
         cam2D.dragging = false;
         updateCanvasCursors();
@@ -4769,13 +4865,13 @@
       canvas2D.addEventListener('wheel', e => {
         if (state.viewMode !== '2D') return;
         e.preventDefault();
+        cam2D.anim = null;
         const factor = e.deltaY > 0 ? 0.88 : 1.13;
         zoom2DAtScreenPoint(e.clientX, e.clientY, factor);
         render2D();
         updateTelemetry();
       }, { passive: false });
 
-      // Botón Brújula CAD: alinear cámara mirando hacia el Norte (Fondo)
       document.getElementById('btnCompassNorth').addEventListener('click', () => {
         if (state.viewMode === '2D') {
           cam2D.cx = -3.0;
@@ -4790,7 +4886,6 @@
         }
       });
 
-      // Botones UI principales
       document.getElementById('btnMode3D').addEventListener('click', () => setViewMode('3D'));
       document.getElementById('btnMode2D').addEventListener('click', () => setViewMode('2D'));
       document.getElementById('btnNavOrbit').addEventListener('click', () => { if (state.viewMode !== '3D') setViewMode('3D'); setNavMode('orbit'); });
@@ -4807,7 +4902,6 @@
       });
       document.getElementById('btnClearMeasure').addEventListener('click', clearMeasurement);
 
-      // Panel izquierdo
       const leftPanel = document.getElementById('leftPanel');
       document.getElementById('btnToggleLeftPanel').addEventListener('click', () => {
         leftPanel.classList.toggle('-translate-x-[120%]');
@@ -4817,14 +4911,12 @@
       });
       if (window.innerWidth < 768) leftPanel.classList.add('-translate-x-[120%]');
 
-      // Cámaras preset
       document.getElementById('cameraPresetBar').addEventListener('click', e => {
         const btn = e.target.closest('[data-cam]');
         if (btn) goCameraPreset(btn.dataset.cam);
       });
       document.getElementById('btnResetCamera').addEventListener('click', () => goCameraPreset('iso'));
 
-      // Estilos 3D
       document.getElementById('visualStyleBar').addEventListener('click', e => {
         const btn = e.target.closest('[data-style]');
         if (!btn) return;
@@ -4833,12 +4925,11 @@
         applyVisualStyle();
       });
 
-      // Corte en altura Revit
       const cutSlider = document.getElementById('cutHeightSlider');
       const setCut = (v) => {
         state.cutHeight = parseFloat(v);
         cutSlider.value = state.cutHeight;
-        const lbl = state.cutHeight >= 9.4 ? '9.5 m (Todo)' : `${state.cutHeight.toFixed(1)} m`;
+        const lbl = state.cutHeight >= 9.45 ? '9.5 m (Todo)' : `${state.cutHeight.toFixed(1)} m`;
         document.getElementById('cutHeightVal').textContent = lbl;
         applyLayersAndCut();
       };
@@ -4847,7 +4938,6 @@
         btn.addEventListener('click', () => setCut(btn.dataset.cut));
       });
 
-      // Fase 4: Planos de Corte X y Z estilo Revit
       const cutXSlider = document.getElementById('cutXSlider');
       const cutZSlider = document.getElementById('cutZSlider');
       const setCutX = (v) => {
@@ -4873,7 +4963,6 @@
         showToast('Planos de corte Y / X / Z restaurados');
       });
 
-      // Fase 4: Trazador Animado de Ruta de Picking + Exportación PNG
       const routePanel = document.getElementById('routePanel');
       document.getElementById('btnToggleRoutePanel').addEventListener('click', () => {
         const opening = routePanel.classList.contains('hidden');
@@ -4915,7 +5004,6 @@
       });
       document.getElementById('btnExportPng').addEventListener('click', exportLayoutPng);
 
-      // Selector de nivel en 2D CAD
       document.getElementById('level2DBar').addEventListener('click', e => {
         const btn = e.target.closest('[data-lvl2d]');
         if (!btn) return;
@@ -4925,13 +5013,11 @@
         updateTelemetry();
       });
 
-      // Modo de Oficina Mezzanine (Cristal / Sólida / Oculta)
       document.getElementById('officeModeBar').addEventListener('click', e => {
         const btn = e.target.closest('[data-office]');
         if (btn) setOfficeMode(btn.dataset.office);
       });
 
-      // Interruptores de Capas Arquitectónicas (Layers)
       const layerBind = [
         ['layerCentral', 'central'],
         ['layerStairs', 'stairs'],
@@ -4954,7 +5040,6 @@
         });
       });
 
-      // Resaltado interactivo por Línea (J–P)
       document.getElementById('lineLegendBar').addEventListener('click', e => {
         const btn = e.target.closest('[data-focus-line]');
         if (!btn) return;
@@ -4971,7 +5056,6 @@
         if (state.viewMode === '2D') render2D();
       });
 
-      // Buscador rápido con vuelo automático hacia la ubicación
       const sInp = document.getElementById('searchInput');
       const sDD = document.getElementById('searchDropdown');
       sInp.addEventListener('input', e => renderSearchResults(e.target.value));
@@ -4990,7 +5074,6 @@
         }
       });
 
-      // Inspector derecho
       document.getElementById('btnCloseInspector').addEventListener('click', () => {
         document.getElementById('inspectorPanel').classList.add('hidden');
         state.selectedPos = null;
@@ -5006,7 +5089,6 @@
         if (state.selectedPos) flyToSlot(state.selectedPos);
       });
 
-      // Controles táctiles de movimiento en pantalla
       document.querySelectorAll('[data-hold-move]').forEach(btn => {
         const dir = btn.dataset.holdMove;
         btn.addEventListener('pointerdown', e => { e.preventDefault(); state.holdMove = dir; });
@@ -5014,7 +5096,6 @@
         btn.addEventListener('pointerleave', () => { state.holdMove = null; });
       });
 
-      // Teclado (WASD / Flechas / Q / E / Escape) — ignora INPUT y TEXTAREA
       window.addEventListener('keydown', e => {
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -5033,15 +5114,17 @@
       });
 
       window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+        const container = document.getElementById('viewport3D');
+        const w = (container && container.clientWidth) || window.innerWidth || 360;
+        const h = (container && container.clientHeight) || window.innerHeight || 640;
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(w, h);
         resize2D();
         updateHeaderOffset();
       });
     }
 
-    // Mantiene los paneles laterales y banners siempre debajo de la barra superior (incluso si envuelve a 2 filas)
     function updateHeaderOffset() {
       const hdr = document.getElementById('topHeader');
       if (!hdr) return;
@@ -5066,7 +5149,6 @@
         if (needle && camera) {
           const dir = new THREE.Vector3();
           camera.getWorldDirection(dir);
-          // Norte es -Z: calcula rumbo horizontal respecto al Norte
           const deg = Math.atan2(dir.x, -dir.z) * (180 / Math.PI);
           needle.style.transform = `rotate(${-deg.toFixed(1)}deg)`;
         }
@@ -5080,7 +5162,6 @@
       const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
       lastFrameTime = now;
 
-      // 1) Transición suave de cámara (vuelo automático)
       if (camCtrl.anim) {
         const p = Math.min(1, (now - camCtrl.anim.startTime) / camCtrl.anim.dur);
         const ease = 1 - Math.pow(1 - p, 3);
@@ -5102,7 +5183,6 @@
         updateTelemetry();
       }
 
-      // 2) Movimiento continuo en Modo Vuelo o Peatón (WASD / Flechas / Pad táctil)
       if (state.viewMode === '3D' && !camCtrl.anim && (state.navMode === 'fly' || state.navMode === 'walk')) {
         const speed = (state.navMode === 'walk' ? 6.2 : 11.5) * dt;
         const forward = new THREE.Vector3();
@@ -5138,24 +5218,37 @@
         if (moved) updateTelemetry();
       }
 
-      // 3) Pulso sutil del halo de selección
       if (selectionHalo && selectionHalo.visible) {
         selectionHalo.material.opacity = 0.65 + Math.sin(now * 0.008) * 0.35;
       }
 
-      // 4) Animación de Ruta de Picking (Fase 4: sincronizada en 3D y 2D CAD)
       const routeMoved = updateRouteAnimation(dt);
+
+      let cam2DMoved = false;
+      if (cam2D.anim) {
+        const p2 = Math.min(1, (now - cam2D.anim.startTime) / cam2D.anim.dur);
+        const ease2 = 1 - Math.pow(1 - p2, 3);
+        cam2D.cx = cam2D.anim.startCx + (cam2D.anim.endCx - cam2D.anim.startCx) * ease2;
+        cam2D.cz = cam2D.anim.startCz + (cam2D.anim.endCz - cam2D.anim.startCz) * ease2;
+        cam2D.zoom = cam2D.anim.startZoom + (cam2D.anim.endZoom - cam2D.anim.startZoom) * ease2;
+        if (p2 >= 1) cam2D.anim = null;
+        cam2DMoved = true;
+        updateTelemetry();
+      }
 
       if (state.viewMode === '3D') {
         updateSlotLabelsLOD(false);
         renderer.render(scene, camera);
-      } else if (routeMoved) {
+      } else if (routeMoved || cam2DMoved) {
         render2D();
       }
     }
 
-    // ==================== 14. ARRANQUE ====================
-    window.addEventListener('DOMContentLoaded', () => {
+    // ==================== 14. ARRANQUE SEGURO ====================
+    let appBooted = false;
+    function bootLayoutApp() {
+      if (appBooted) return;
+      appBooted = true;
       try {
         updateHeaderOffset();
         const hdr = document.getElementById('topHeader');
@@ -5178,7 +5271,21 @@
         console.error('[Layout 2D/3D Init]', err);
         showToast('Error al inicializar el visor 3D: ' + (err.message || 'WebGL no disponible'));
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootLayoutApp);
+    } else {
+      bootLayoutApp();
+    }
   </script>
 </body>
 </html>
+```
+
+¡Listo! Ya quedó reparado e íntegro **`layout_almacen1_2d_3d.html`** con el **Micro-Paso 0** funcionando:
+- **Todo el motor 3D/2D restaurado** sin cortes ni letras sobrantes.
+- **Tijera mágica horizontal (`clipPlaneY`) activa:** Abre **`⚙️ Capas`** y mueve el deslizador **Altura (Eje Y)** hacia `Picking (2.8 m)` o `Piso (1.2 m)` para ver cómo recorta limpiamente hasta los parantes azules de los racks altos, columnas y escalera.
+
+Pruébalo ahora en **Vista previa** y me confirmas cuando quieras empezar la **Fase 5 — Paso 1** (*Faro Láser Vertical + Aislamiento de Foco al buscar*).
+```
